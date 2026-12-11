@@ -100,7 +100,7 @@ export const ServicesDirectory: React.FC = () => {
                 <Link className="services-card" to={`/services/${slug}`} key={slug}>
                   <div className="services-card-image"><img src={serviceImages[slug]} alt={service.title} loading="lazy" /></div>
                   <div className="services-card-body">
-                    <span className="services-card-number">{String(serviceOrder.indexOf(slug) + 1).padStart(2, '0')}</span>
+                    <span className="services-card-number">{String((serviceOrder as readonly string[]).indexOf(slug) + 1).padStart(2, '0')}</span>
                     <h3>{service.seoName ?? service.title}</h3>
                     <p>{service.tagline}</p>
                     <div className="services-card-chips">{service.tags.slice(0, 3).map((tag) => <b key={tag}>{tag}</b>)}</div>
