@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarDays, SearchCheck, Target, TrendingUp } from 'lucide-react';
+import { ArrowRight, CalendarDays, ChevronDown, SearchCheck, Target, TrendingUp } from 'lucide-react';
 import { Seo } from '../components/Seo';
 import { BrandJsonLd } from '../components/BrandJsonLd';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { getInitialData } from '../services/initialData';
 import { getStoredCaseStudies } from '../services/caseStudyStorage';
 import { CaseStudy } from '../types/caseStudy';
-import { BRAND_WHATSAPP_URL } from '../data/brand';
+import { BRAND_WHATSAPP_URL, toJsonLd } from '../data/brand';
+import { Highlight, SectionTitle } from '../components/public/DesignSystem';
 import { serviceDirectory } from './ServiceDetail';
 
 import heroImage from '../assets/images/hero_full_props_newspaper_1785151982901.jpg';
@@ -78,11 +79,51 @@ const processSteps = [
   { title: 'Weekly reporting', headline: 'Weekly reporting', text: 'We track the metrics that matter and share weekly progress reports, then feed what we learn back into next month\'s strategy.', image: reportingImage },
 ];
 
+// Single source for the visible FAQ and its FAQPage JSON-LD, so the schema always matches the page text.
+// Answers use only facts already published on the site.
+const homeFaqs = [
+  {
+    question: 'What does Social Entities do?',
+    answer: 'Social Entities is a full-service digital agency that helps brands grow through marketing, search, content, design and technology. Our services cover marketing consultation, digital and performance marketing, SEO, content creation, graphic design, influencer marketing, e-commerce and IT solutions. You can hire us for one service or run them together as one connected plan, reported weekly.',
+  },
+  {
+    question: 'What is AEO and GEO, and how is it different from SEO?',
+    answer: 'AEO and GEO optimize your brand for AI answers, while SEO optimizes it for traditional search rankings. Answer Engine Optimization (AEO) structures FAQs and clear definitions for voice and AI answer engines. Generative Engine Optimization (GEO) builds the citations that lead tools like ChatGPT, Gemini and Perplexity to recommend your business. We run all three together.',
+  },
+  {
+    question: 'Where is Social Entities located, and which countries do you work with?',
+    answer: 'Social Entities is based in Lahore, Pakistan, and works with businesses in Pakistan, the USA, the UK and the UAE. Our office is in Johar Town, Lahore. Clients outside Pakistan work with us remotely, with regular calls and weekly progress reports, just like our local clients.',
+  },
+  {
+    question: 'Which industries have you worked with?',
+    answer: 'We have worked with national broadcasters, healthcare, retail fashion and enterprise clients across Pakistan and abroad. Clients include broadcasters SAMAA TV and Express News, plus MENU Foods, SA Aesthetics, Panwar Films, Hafeez Sons, ExpenseVisor and SHAW X Manufacturing. Whatever your sector, we build the strategy around your business, market and goals.',
+  },
+  {
+    question: 'How do you report results?',
+    answer: "We report results every week, with clear metrics so you always know what your money is doing. Each weekly progress report tracks the metrics that matter for your goals, such as leads, sales, ROAS, rankings and engagement. We then feed what we learn back into next month's strategy, so every cycle gets sharper.",
+  },
+  {
+    question: 'How do I start working with Social Entities?',
+    answer: 'Book a free call with Social Entities on WhatsApp or send a message through our Contact page. On the call we review your website, search visibility, social profiles and ads, then hand you a clear plan you can act on, whether you hire us or not. Most projects start within a week of that first call.',
+  },
+];
+
+const homeFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homeFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
+
 export const Home: React.FC = () => {
   const [caseStudies, setCaseStudies] = useState<CaseStudy[]>(
     () => (getInitialData().caseStudies ?? []).filter((study) => study.isPublished)
   );
   const [activeProcess, setActiveProcess] = useState(0);
+  const [openFaq, setOpenFaq] = useState(0);
 
   useEffect(() => {
     getStoredCaseStudies().then((list) => setCaseStudies(list.filter((study) => study.isPublished)));
@@ -100,6 +141,7 @@ export const Home: React.FC = () => {
         canonical="/"
       />
       <BrandJsonLd />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(homeFaqJsonLd) }} />
 
       <section className="home-hero-section">
         <div className="home-wrap">
@@ -258,6 +300,23 @@ export const Home: React.FC = () => {
             </article>
           )}
           <div className="home-results-cta"><Link className="home-button home-button--line" to="/case-studies">See all case studies <ArrowRight size={16} /></Link></div>
+        </div>
+      </section>
+
+      <section className="home-section home-faq-section">
+        <div className="home-wrap">
+          <SectionTitle title={<>Common <Highlight>questions</Highlight></>} subtitle="Straight answers about who we are, where we work and how we get started." />
+          <div className="contact-faq-list">
+            {homeFaqs.map((faq, index) => (
+              <div className={openFaq === index ? 'is-open' : ''} key={faq.question}>
+                <button type="button" id={`home-faq-q-${index}`} aria-expanded={openFaq === index} aria-controls={`home-faq-a-${index}`} onClick={() => setOpenFaq(openFaq === index ? -1 : index)}>
+                  <span>{faq.question}</span><ChevronDown size={18} />
+                </button>
+                {/* Always rendered so every answer is in the server HTML; closed ones are only hidden. */}
+                <p id={`home-faq-a-${index}`} role="region" aria-labelledby={`home-faq-q-${index}`} hidden={openFaq !== index}>{faq.answer}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
