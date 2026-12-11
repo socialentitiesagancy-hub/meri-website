@@ -8,18 +8,8 @@ import { Seo, clipDescription, fitTitle } from '../Seo';
 import { BRAND_WHATSAPP_URL, ORG_ID, SITE_URL, toJsonLd } from '../../data/brand';
 import { toW3cDate } from '../../data/w3cDate.mjs';
 import { buildBreadcrumbListJsonLd } from '../JsonLdBreadcrumb';
+import { absoluteImageUrl } from '../../utils/absoluteUrl';
 import { NotFound } from '../../pages/NotFound';
-
-// Absolute URL for the cover, or undefined if it's empty or an inline data/blob URL that can't be shared.
-function absoluteImageUrl(src: string): string | undefined {
-  const value = src?.trim();
-  if (!value || /^(data|blob):/i.test(value)) return undefined;
-  try {
-    return new URL(value, SITE_URL).href;
-  } catch {
-    return undefined;
-  }
-}
 
 function buildCaseStudyJsonLd(study: CaseStudy) {
   const path = `/case-studies/${study.slug}`;

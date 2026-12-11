@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { get } from '@vercel/blob';
 import { toW3cDate } from '../src/data/w3cDate.mjs';
+import { SAFE_SLUG } from '../src/data/slug.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
@@ -124,13 +125,29 @@ const [blogs, caseStudies] = await Promise.all([
   readBlobList('data/blogs.json'),
   readBlobList('data/case-studies.json'),
 ]);
-const SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/i;
 const publishedStudies = caseStudies.filter((c) => c.isPublished && SAFE_SLUG.test(c.slug ?? ''));
 for (const c of caseStudies) {
   if (c.isPublished && !SAFE_SLUG.test(c.slug ?? '')) {
     console.warn(`[prerender] WARNING: skipping case study with unsafe slug ${JSON.stringify(c.slug)}`);
   }
 }
+
+// On-site articles: published posts with a body and a safe, unique slug. LinkedIn-only cards have no page.
+const seenBlogSlugs = new Set();
+const publishedArticles = blogs.filter((b) => {
+  if (!b.isPublished || typeof b.body !== 'string' || !b.body.trim()) return false;
+  const slug = (b.slug ?? '').toLowerCase();
+  if (!SAFE_SLUG.test(slug)) {
+    console.warn(`[prerender] WARNING: skipping blog post with unsafe slug ${JSON.stringify(b.slug)}`);
+    return false;
+  }
+  if (seenBlogSlugs.has(slug)) {
+    console.warn(`[prerender] WARNING: skipping blog post with duplicate slug ${JSON.stringify(b.slug)}`);
+    return false;
+  }
+  seenBlogSlugs.add(slug);
+  return true;
+});
 
 const routes = [
   { url: '/' },
@@ -145,6 +162,11 @@ const routes = [
     url: `/case-studies/${c.slug}`,
     data: { caseStudies },
     lastmod: toW3cDate(c.publishedDate),
+  })),
+  ...publishedArticles.map((b) => ({
+    url: `/blog/${b.slug.toLowerCase()}`,
+    data: { blogs },
+    lastmod: toW3cDate(b.publishedDate),
   })),
   // Any unmatched path renders the NotFound view; Vercel serves this file with status 404.
   { url: '/__not-found', file: path.join(distDir, '404.html') },
@@ -213,6 +235,13 @@ if (publishedStudies.length > 0) {
   ));
 }
 
+if (publishedArticles.length > 0) {
+  llmsLines.push('', '## Articles');
+  llmsLines.push(...publishedArticles.map((post) =>
+    `- [${post.title}](${llmsFacts.siteUrl}blog/${post.slug.toLowerCase()}): ${post.summary}`
+  ));
+}
+
 llmsLines.push(
   '',
   '## Company',
@@ -220,6 +249,6 @@ llmsLines.push(
 );
 
 await fs.writeFile(path.join(distDir, 'llms.txt'), `${llmsLines.join('\n')}\n`);
-console.log(`[prerender] llms.txt written (${serviceDirectoryData.length} services, ${publishedStudies.length} published case studies)`);
+console.log(`[prerender] llms.txt written (${serviceDirectoryData.length} services, ${publishedStudies.length} published case studies, ${publishedArticles.length} articles)`);
 
-console.log(`[prerender] ${routes.length} routes (${blogs.length} blogs, ${publishedStudies.length} published case studies)`);
+console.log(`[prerender] ${routes.length} routes (${blogs.length} blogs, ${publishedArticles.length} on-site articles, ${publishedStudies.length} published case studies)`);

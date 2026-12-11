@@ -5,6 +5,7 @@ import { BlogPost } from '../types/blog';
 import { getStoredBlogs } from '../services/blogStorage';
 import { getInitialData } from '../services/initialData';
 import { BRAND_WHATSAPP_URL } from '../data/brand';
+import { blogAuthor, hasOnSiteArticle } from '../utils/blogPost';
 
 const LINKEDIN_URL = 'https://www.linkedin.com/company/social-entities';
 
@@ -40,7 +41,7 @@ export const BlogDirectory: React.FC = () => {
           <div className="blog-hero-card">
             <nav className="blog-breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span>/</span><span>Blogs</span></nav>
             <h1>Marketing insights and <span>growth articles</span></h1>
-            <p>Frameworks, media buying breakdowns and algorithm updates from the Social Entities team. Each article opens the full discussion on LinkedIn.</p>
+            <p>Frameworks, media buying breakdowns and algorithm updates from the Social Entities team. Read them here, or follow along on LinkedIn.</p>
           </div>
         </div>
       </section>
@@ -62,28 +63,30 @@ export const BlogDirectory: React.FC = () => {
 
           {filtered.length > 0 ? (
             <div className="blog-grid">
-              {filtered.map((post) => (
-                <a
-                  className="blog-card"
-                  href={post.linkedinUrl || LINKEDIN_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  key={post.id}
-                >
-                  <div className="blog-card-top">
-                    <span className="blog-quote" aria-hidden="true">“</span>
-                    <span className="blog-category">{post.category}</span>
-                  </div>
-                  <div className="blog-card-body">
-                    <h2>{post.title}</h2>
-                    <p>{post.summary}</p>
-                    <div className="blog-meta">
-                      <span>{post.author || 'Social Entities Team'}</span>
-                      <span>{post.readTime || post.publishedDate || 'Read article'}</span>
+              {filtered.map((post) => {
+                const card = (
+                  <>
+                    <div className="blog-card-top">
+                      <span className="blog-quote" aria-hidden="true">“</span>
+                      <span className="blog-category">{post.category}</span>
                     </div>
-                  </div>
-                </a>
-              ))}
+                    <div className="blog-card-body">
+                      <h2>{post.title}</h2>
+                      <p>{post.summary}</p>
+                      <div className="blog-meta">
+                        <span>{hasOnSiteArticle(post) ? blogAuthor(post) : post.author || 'Social Entities Team'}</span>
+                        <span>{post.readTime || post.publishedDate || 'Read article'}</span>
+                      </div>
+                    </div>
+                  </>
+                );
+                // Posts with a body are on-site articles; LinkedIn-only cards still link out.
+                return hasOnSiteArticle(post) ? (
+                  <Link className="blog-card" to={`/blog/${post.slug}`} key={post.id}>{card}</Link>
+                ) : (
+                  <a className="blog-card" href={post.linkedinUrl || LINKEDIN_URL} target="_blank" rel="noopener noreferrer" key={post.id}>{card}</a>
+                );
+              })}
             </div>
           ) : (
             <div className="blog-empty">

@@ -15,6 +15,7 @@ import { AboutUs } from './components/AboutUs';
 import { CaseStudies } from './pages/CaseStudies';
 import { CaseStudyDetail } from './pages/CaseStudyDetail';
 import { Blogs } from './pages/Blogs';
+import { BlogArticle } from './pages/BlogArticle';
 import { AdminPortal } from './pages/admin/AdminPortal';
 import { NotFound } from './pages/NotFound';
 
@@ -104,6 +105,7 @@ function AppContent() {
         <Route path="/case-studies/:slug" element={<CaseStudyDetail />} />
         <Route path="/blogs" element={<Navigate to="/blog" replace />} />
         <Route path="/blog" element={<Blogs />} />
+        <Route path="/blog/:slug" element={<BlogArticle />} />
         
         {/* Dedicated Admin Portal Routes */}
         <Route path="/admin-se-portal" element={<AdminPortal />} />

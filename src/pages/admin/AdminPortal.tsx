@@ -32,7 +32,9 @@ import {
   Loader2
 } from 'lucide-react';
 import { CaseStudy } from '../../types/caseStudy';
-import { BlogPost } from '../../types/blog';
+import { BlogPost, DEFAULT_BLOG_AUTHOR } from '../../types/blog';
+import { SAFE_SLUG, slugify } from '../../data/slug.mjs';
+import { hasOnSiteArticle } from '../../utils/blogPost';
 import {
   getStoredCaseStudies,
   saveCaseStudy,
@@ -68,6 +70,11 @@ const CATEGORIES = [
   'Influencer Marketing',
   'Marketing Consultation',
 ];
+
+// The rich editor can leave markup like "<br>" or "<div></div>" when empty; treat that as no body.
+function blogBodyHasText(html: string): boolean {
+  return /<img\b/i.test(html) || html.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim().length > 0;
+}
 
 const BLOG_CATEGORIES = [
   'Performance Marketing',
@@ -135,8 +142,13 @@ export const AdminPortal: React.FC = () => {
   const [blogTitle, setBlogTitle] = useState('');
   const [blogCategory, setBlogCategory] = useState(BLOG_CATEGORIES[0]);
   const [blogSummary, setBlogSummary] = useState('');
-  const [blogCoverImage, setBlogCoverImage] = useState('https://images.unsplash.com/photo-1611944212129-29977ae1398c?q=80&w=1200&auto=format&fit=crop');
-  const [blogLinkedinUrl, setBlogLinkedinUrl] = useState('https://www.linkedin.com/company/social-entities');
+  const [blogSlug, setBlogSlug] = useState('');
+  // Until the slug is edited by hand, it follows the title.
+  const [blogSlugTouched, setBlogSlugTouched] = useState(false);
+  const [blogBody, setBlogBody] = useState('');
+  const [blogAuthor, setBlogAuthor] = useState(DEFAULT_BLOG_AUTHOR);
+  const [blogCoverImage, setBlogCoverImage] = useState('');
+  const [blogLinkedinUrl, setBlogLinkedinUrl] = useState('');
   const [blogReadTime, setBlogReadTime] = useState('3 min read');
   const [blogIsPublished, setBlogIsPublished] = useState(true);
   const [isDownloadingZip, setIsDownloadingZip] = useState(false);
@@ -289,8 +301,12 @@ export const AdminPortal: React.FC = () => {
     setBlogTitle('');
     setBlogCategory(BLOG_CATEGORIES[0]);
     setBlogSummary('');
-    setBlogCoverImage('https://images.unsplash.com/photo-1611944212129-29977ae1398c?q=80&w=1200&auto=format&fit=crop');
-    setBlogLinkedinUrl('https://www.linkedin.com/posts/');
+    setBlogSlug('');
+    setBlogSlugTouched(false);
+    setBlogBody('');
+    setBlogAuthor(DEFAULT_BLOG_AUTHOR);
+    setBlogCoverImage('');
+    setBlogLinkedinUrl('');
     setBlogReadTime('3 min read');
     setBlogIsPublished(true);
     setIsEditingBlog(true);
@@ -301,8 +317,13 @@ export const AdminPortal: React.FC = () => {
     setBlogTitle(b.title);
     setBlogCategory(b.category || BLOG_CATEGORIES[0]);
     setBlogSummary(b.summary || '');
+    setBlogSlug(b.slug || '');
+    // Older cards have no slug yet: let it follow the title until edited.
+    setBlogSlugTouched(Boolean(b.slug));
+    setBlogBody(b.body || '');
+    setBlogAuthor(b.author?.trim() || DEFAULT_BLOG_AUTHOR);
     setBlogCoverImage(b.coverImage || '');
-    setBlogLinkedinUrl(b.linkedinUrl || 'https://www.linkedin.com/');
+    setBlogLinkedinUrl(b.linkedinUrl || '');
     setBlogReadTime(b.readTime || '3 min read');
     setBlogIsPublished(b.isPublished);
     setIsEditingBlog(true);
@@ -329,21 +350,37 @@ export const AdminPortal: React.FC = () => {
       alert('Please enter a blog title.');
       return;
     }
-    if (!blogLinkedinUrl.trim()) {
-      alert('Please provide the LinkedIn redirection URL.');
+    const body = blogBodyHasText(blogBody) ? blogBody : '';
+    const slug = (blogSlugTouched ? blogSlug : slugify(blogTitle)).trim().toLowerCase();
+    if (!body && !blogLinkedinUrl.trim()) {
+      alert('Add the article body, or a LinkedIn URL for a LinkedIn-only card.');
       return;
     }
+    if (body) {
+      if (!SAFE_SLUG.test(slug)) {
+        alert('The URL slug can only use lowercase letters, numbers and single hyphens, e.g. "five-ad-frameworks".');
+        return;
+      }
+      if (blogs.some((b) => b.id !== editingBlogId && b.slug?.toLowerCase() === slug)) {
+        alert(`Another blog post already uses the slug "${slug}". Please choose a different one.`);
+        return;
+      }
+    }
 
+    const existing = editingBlogId ? blogs.find((b) => b.id === editingBlogId) : undefined;
     const newOrUpdatedBlog: BlogPost = {
       id: editingBlogId || `blog-${Date.now()}`,
       title: blogTitle.trim(),
+      ...(SAFE_SLUG.test(slug) && { slug }),
       category: blogCategory,
       summary: blogSummary.trim() || blogTitle,
-      coverImage: blogCoverImage.trim() || 'https://images.unsplash.com/photo-1611944212129-29977ae1398c?q=80&w=1200&auto=format&fit=crop',
-      linkedinUrl: blogLinkedinUrl.trim(),
-      publishedDate: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+      ...(body && { body }),
+      ...(blogCoverImage.trim() && { coverImage: blogCoverImage.trim() }),
+      ...(blogLinkedinUrl.trim() && { linkedinUrl: blogLinkedinUrl.trim() }),
+      // Keep the original date on edits so datePublished and the sitemap don't move every save.
+      publishedDate: existing?.publishedDate || new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
       readTime: blogReadTime.trim() || '3 min read',
-      author: 'Social Entities Team',
+      author: blogAuthor.trim() || DEFAULT_BLOG_AUTHOR,
       isPublished: blogIsPublished,
     };
 
@@ -355,7 +392,7 @@ export const AdminPortal: React.FC = () => {
 
     setBlogs(await getStoredBlogs());
     setIsEditingBlog(false);
-    showToast(editingBlogId ? 'Blog card updated!' : 'New LinkedIn blog card published!');
+    showToast(editingBlogId ? 'Blog post updated!' : 'New blog post saved!');
   };
 
   const handleDeleteBlog = (id: string, titleStr: string) => {
@@ -901,30 +938,72 @@ export const AdminPortal: React.FC = () => {
                       type="text"
                       required
                       value={blogTitle}
-                      onChange={(e) => setBlogTitle(e.target.value)}
+                      onChange={(e) => {
+                        setBlogTitle(e.target.value);
+                        if (!blogSlugTouched) setBlogSlug(slugify(e.target.value));
+                      }}
                       placeholder="e.g. 5 Ad Creative Frameworks That Scaled D2C Revenue by 340%"
                       className="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#536245] font-semibold text-[#0F1A34]"
                     />
                   </div>
 
-                  {/* LinkedIn Redirection URL */}
+                  {/* URL slug + author */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+                        URL Slug (for articles with a body)
+                      </label>
+                      <div className="flex items-center rounded-xl border border-stone-300 focus-within:ring-2 focus-within:ring-[#536245] bg-white overflow-hidden">
+                        <span className="pl-4 text-sm text-stone-400 font-mono">/blog/</span>
+                        <input
+                          type="text"
+                          value={blogSlug}
+                          onChange={(e) => {
+                            setBlogSlug(e.target.value.toLowerCase());
+                            setBlogSlugTouched(true);
+                          }}
+                          placeholder="five-ad-creative-frameworks"
+                          className="w-full pr-4 py-3 text-sm focus:outline-none font-mono"
+                        />
+                      </div>
+                      <span className={`text-[11px] mt-1 block ${!blogSlug || SAFE_SLUG.test(blogSlug) ? 'text-stone-500' : 'text-red-600 font-bold'}`}>
+                        {!blogSlug || SAFE_SLUG.test(blogSlug)
+                          ? 'Auto-filled from the title. Lowercase letters, numbers and single hyphens only. Avoid changing it after publishing.'
+                          : 'Only lowercase letters, numbers and single hyphens (no spaces, no hyphen at the start or end).'}
+                      </span>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+                        Author
+                      </label>
+                      <input
+                        type="text"
+                        value={blogAuthor}
+                        onChange={(e) => setBlogAuthor(e.target.value)}
+                        placeholder={DEFAULT_BLOG_AUTHOR}
+                        className="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#536245] font-medium"
+                      />
+                      <span className="text-[11px] text-stone-500 mt-1 block">Shown on the article and linked to the About page.</span>
+                    </div>
+                  </div>
+
+                  {/* LinkedIn URL (optional) */}
                   <div className="bg-stone-50 p-4 rounded-2xl border border-stone-200">
                     <label className="block text-xs font-bold uppercase tracking-wider text-[#536245] mb-1.5 flex items-center gap-1.5">
                       <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                         <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.64 1.64 0 0 0-1.66 1.63 1.64 1.64 0 0 0 1.66 1.63 1.63 1.63 0 0 0 1.64-1.63c0-.9-.74-1.63-1.64-1.63Z" />
                       </svg>
-                      <span>LinkedIn Redirection URL * (Destination when clicked)</span>
+                      <span>LinkedIn URL (optional)</span>
                     </label>
                     <input
                       type="url"
-                      required
                       value={blogLinkedinUrl}
                       onChange={(e) => setBlogLinkedinUrl(e.target.value)}
                       placeholder="https://www.linkedin.com/posts/..."
                       className="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#536245] bg-white font-medium"
                     />
                     <span className="text-[11px] text-stone-500 mt-1 block">
-                      Paste the full URL to your LinkedIn post, carousel, or article.
+                      With an article body: shown as "Also on LinkedIn" on the article. Without a body: the card links straight to this URL.
                     </span>
                   </div>
 
@@ -971,16 +1050,33 @@ export const AdminPortal: React.FC = () => {
                       required
                       value={blogSummary}
                       onChange={(e) => setBlogSummary(e.target.value)}
-                      placeholder="A short punchy preview of what the LinkedIn article covers..."
+                      placeholder="One or two sentences on what the article covers. Used on the card and as the search description."
                       className="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#536245] leading-relaxed"
                     />
+                  </div>
+
+                  {/* Full article body */}
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+                      Article Body (Gmail Rich Editor)
+                    </label>
+                    <GmailRichEditor
+                      value={blogBody}
+                      onChange={(html) => setBlogBody(html)}
+                      placeholder="Write or paste the full article here. Leave empty for a LinkedIn-only card."
+                    />
+                    <span className="text-[11px] text-stone-500 mt-1 block">
+                      {blogBodyHasText(blogBody)
+                        ? `Published at /blog/${(blogSlugTouched ? blogSlug : slugify(blogTitle)) || '…'} on this website.`
+                        : 'Empty: this stays a LinkedIn-only card that links out.'}
+                    </span>
                   </div>
 
                   {/* Card Cover Image */}
                   <div className="bg-stone-50 p-5 rounded-2xl border border-stone-200">
                     <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-3 flex items-center gap-1.5">
                       <ImageIcon className="w-4 h-4 text-[#536245]" />
-                      <span>Card Thumbnail Image (Device Upload or Image Link)</span>
+                      <span>Cover Image (optional: Device Upload or Image Link)</span>
                     </label>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
@@ -1058,7 +1154,7 @@ export const AdminPortal: React.FC = () => {
                         className="bg-[#536245] hover:bg-[#445138] text-white px-7 py-3 rounded-xl font-bold text-xs tracking-wider inline-flex items-center gap-2 shadow-sm uppercase cursor-pointer"
                       >
                         <Save className="w-4 h-4" />
-                        <span>{editingBlogId ? 'Save Blog Card' : 'Publish Blog Card'}</span>
+                        <span>Save Blog Post</span>
                       </button>
                     </div>
                   </div>
@@ -1145,7 +1241,7 @@ export const AdminPortal: React.FC = () => {
                         <tr>
                           <th className="py-4 px-6">Blog Card</th>
                           <th className="py-4 px-6">Category</th>
-                          <th className="py-4 px-6">LinkedIn Destination URL</th>
+                          <th className="py-4 px-6">Link</th>
                           <th className="py-4 px-6">Status</th>
                           <th className="py-4 px-6 text-right">Actions</th>
                         </tr>
@@ -1181,11 +1277,15 @@ export const AdminPortal: React.FC = () => {
                               <tr key={b.id} className="hover:bg-stone-50/70 transition-colors">
                                 <td className="py-4 px-6">
                                   <div className="flex items-center gap-3.5">
-                                    <img
-                                      src={b.coverImage}
-                                      alt={b.title}
-                                      className="w-14 h-10 rounded-lg object-cover border border-stone-200 shrink-0"
-                                    />
+                                    {b.coverImage ? (
+                                      <img
+                                        src={b.coverImage}
+                                        alt={b.title}
+                                        className="w-14 h-10 rounded-lg object-cover border border-stone-200 shrink-0"
+                                      />
+                                    ) : (
+                                      <div className="w-14 h-10 rounded-lg border border-stone-200 bg-stone-100 shrink-0" />
+                                    )}
                                     <div>
                                       <h4 className="font-bold text-[#0F1A34] text-sm hover:text-[#536245]">
                                         {b.title}
@@ -1200,16 +1300,28 @@ export const AdminPortal: React.FC = () => {
                                   </span>
                                 </td>
                                 <td className="py-4 px-6">
-                                  <a
-                                    href={b.linkedinUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-xs text-[#536245] hover:underline font-mono inline-flex items-center gap-1 max-w-[200px] truncate"
-                                    title={b.linkedinUrl}
-                                  >
-                                    <span className="truncate">{b.linkedinUrl}</span>
-                                    <ArrowUpRight className="w-3 h-3 shrink-0" />
-                                  </a>
+                                  {hasOnSiteArticle(b) ? (
+                                    <Link
+                                      to={`/blog/${b.slug}`}
+                                      target="_blank"
+                                      className="text-xs text-[#536245] hover:underline font-mono inline-flex items-center gap-1 max-w-[200px] truncate"
+                                      title={`/blog/${b.slug}`}
+                                    >
+                                      <span className="truncate">/blog/{b.slug}</span>
+                                      <ArrowUpRight className="w-3 h-3 shrink-0" />
+                                    </Link>
+                                  ) : (
+                                    <a
+                                      href={b.linkedinUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="text-xs text-[#536245] hover:underline font-mono inline-flex items-center gap-1 max-w-[200px] truncate"
+                                      title={b.linkedinUrl}
+                                    >
+                                      <span className="truncate">{b.linkedinUrl || 'No link'}</span>
+                                      <ArrowUpRight className="w-3 h-3 shrink-0" />
+                                    </a>
+                                  )}
                                 </td>
                                 <td className="py-4 px-6">
                                   <button

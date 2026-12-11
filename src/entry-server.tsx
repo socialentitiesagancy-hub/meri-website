@@ -6,6 +6,7 @@ import App from './App';
 import { setServerInitialData, type InitialData } from './services/initialData';
 import { serviceDirectory } from './pages/ServiceDetail';
 import { locationDirectory } from './pages/LocationDetail';
+import { hasOnSiteArticle } from './utils/blogPost';
 import {
   AREAS_SERVED,
   FOUNDER_ID,
@@ -55,6 +56,14 @@ export function getRouteStatus(url: string, data: InitialData): number {
       (item) => item.isPublished && item.slug.toLowerCase() === slug
     );
     return study ? 200 : 404;
+  }
+
+  if (url.startsWith('/blog/')) {
+    const slug = url.split('/').at(-1)?.toLowerCase();
+    const post = (data.blogs ?? []).find(
+      (item) => item.isPublished && hasOnSiteArticle(item) && item.slug.toLowerCase() === slug
+    );
+    return post ? 200 : 404;
   }
 
   if (url === '/__not-found') return 404;

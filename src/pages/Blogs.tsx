@@ -199,7 +199,7 @@ export const Blogs: React.FC = () => (
   <>
     <Seo
       title="Marketing Insights & Growth Articles | Social Entities"
-      description="Actionable frameworks, media buying breakdowns and algorithm updates from the Social Entities growth team. Read our latest marketing insights on LinkedIn."
+      description="Actionable frameworks, media buying breakdowns and algorithm updates from the Social Entities growth team. Read our latest marketing insights and growth articles."
       canonical="/blog"
     />
     <BlogDirectory />
