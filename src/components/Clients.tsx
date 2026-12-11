@@ -15,6 +15,7 @@ import expenseVisorLogoAsset from '../assets/images/expensevisor_logo_1786811588
 import shawLogoAsset from '../assets/images/shaw_x_manufacturing_logo_1786811755564.jpg';
 import bienLogoAsset from '../assets/images/bien_brand_logo_1786811773252.jpg';
 import expressNewsLogoAsset from '../assets/images/express_news_badge_1786816893113.jpg';
+import { Highlight, SectionTitle } from './public/DesignSystem';
 
 interface Brand {
   id: string;
@@ -640,24 +641,22 @@ export const Clients: React.FC = () => {
   const marqueeRow2 = [...brandsRow2, ...brandsRow2];
 
   return (
-    <section id="clients" className="w-full bg-white py-16 sm:py-24 font-canva select-none overflow-hidden relative border-t border-b border-stone-200/60">
+    <section id="clients" className="w-full bg-[#F5F5EF] py-16 sm:py-24 font-canva select-none overflow-hidden relative border-t border-b border-stone-200/60">
       
       {/* Top Section Header */}
       <div className="w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 text-center mb-10 sm:mb-14">
-        <h2 className="text-[34px] sm:text-[48px] lg:text-[56px] font-extrabold text-[#5B6A50] tracking-tight mb-3.5">
-          Admired by Clients
-        </h2>
-        <p className="text-stone-500 text-sm sm:text-base lg:text-lg font-normal max-w-xl mx-auto">
-          Trusted by leading national broadcast networks, healthcare institutes, retail fashion houses, and enterprise giants.
-        </p>
+        <SectionTitle
+          title={<>Admired by <Highlight>clients</Highlight></>}
+          subtitle="Trusted by leading national broadcast networks, healthcare institutes, retail fashion houses, and enterprise giants."
+        />
       </div>
 
       {/* Infinite Scrolling Ticker Stage with Edge Vignette Masking */}
       <div className="relative w-full space-y-6 sm:space-y-8 pause-on-hover py-2">
         
         {/* Left & Right Gradient Fade overlays for smooth infinite entry/exit */}
-        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-32 lg:w-48 bg-gradient-to-r from-white via-white/80 to-transparent z-10" />
-        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-32 lg:w-48 bg-gradient-to-l from-white via-white/80 to-transparent z-10" />
+        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-32 lg:w-48 bg-gradient-to-r from-[#F5F5EF] via-[#F5F5EF]/80 to-transparent z-10" />
+        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-32 lg:w-48 bg-gradient-to-l from-[#F5F5EF] via-[#F5F5EF]/80 to-transparent z-10" />
 
         {/* Row 1: Forward Marquee Ticker */}
         <div className="overflow-hidden flex w-full">

@@ -4,6 +4,7 @@ import { Seo } from './components/Seo';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { PageLoader } from './components/PageLoader';
+import { WhatsAppButton } from './components/WhatsAppButton';
 
 import { Home } from './pages/Home';
 import { ServicesIndex } from './pages/ServicesIndex';
@@ -53,7 +54,11 @@ function AppContent() {
   }, [isAdminRoute]);
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-[#596A4E]/20 flex flex-col justify-between overflow-x-hidden">
+    <div
+      className={`min-h-screen bg-white text-slate-900 font-sans flex flex-col justify-between overflow-x-hidden ${
+        isAdminRoute ? 'selection:bg-[#596A4E]/20' : 'public-site selection:bg-[#D1BF97]/40'
+      }`}
+    >
       <ScrollToTop />
       {isAdminRoute && <Seo title="Admin Portal | Social Entities" noindex />}
       {/* Branded Social Entities Initial Loader */}
@@ -112,6 +117,7 @@ function AppContent() {
 
       {/* Footer Section - hidden in admin workspace */}
       {!isAdminRoute && <Footer />}
+      {!isAdminRoute && <WhatsAppButton />}
     </div>
   );
 }

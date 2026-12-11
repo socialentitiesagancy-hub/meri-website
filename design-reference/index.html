@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Entities website design</title>
+<meta name="claude:search" content="Full website redesign preview for the Social Entities digital agency: home, services, service detail, case studies, blog, about and contact pages. Deep green and amber theme with a floating pill menu, photo-collage hero, rounded cards and a WhatsApp button. Agency website mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident agency, warm and direct
+   IDEA: a growth studio's pinboard, photos tacked onto a deep green board
+   PICTURE: tilted polaroids of the agency's own work around the headline
+   COLOUR and TYPE: deep green, mint ground, amber accent; Plus Jakarta Sans + Inter
+   LAYOUT: floating pill nav, rounded full-width cards, one page per route */
+:root{--ink:#1E2616;--deep:#576240;--deeper:#3A4830;--mint:#F5F5EF;--mint2:#E7E9DC;--gold:#C5B487;--amber:#D1BF97;--amber-soft:#EFE7D4;--line:rgba(30,38,22,.1);--muted:#555F4A;--r-xl:36px;--r-lg:24px;--r-md:16px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--mint);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.wrap{width:min(1240px,92vw);margin-inline:auto}
+.hl{background:linear-gradient(transparent 12%,var(--amber) 12%,var(--amber) 92%,transparent 92%);padding:0 .12em;border-radius:6px}
+.amber{color:var(--amber)}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-family:"Plus Jakarta Sans",sans-serif;border-radius:999px;padding:.85rem 1.6rem;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0;min-height:44px}
+.btn-amber{background:var(--amber);color:var(--ink);box-shadow:0 8px 24px rgba(209,191,151,.35)}
+.btn-amber:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(209,191,151,.45)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.35);color:#fff;background:none}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-line{border:1.5px solid var(--line);color:var(--ink);background:#fff}
+.btn-line:hover{border-color:var(--deep)}
+section{padding:90px 0}
+.sec-title{font-size:clamp(2rem,4vw,3rem);font-weight:800;text-align:center;margin-bottom:.8rem}
+.sec-sub{text-align:center;max-width:640px;margin:0 auto 3rem;color:#4F5844}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{font-size:.75rem;font-weight:600;background:var(--mint2);color:var(--deep);padding:.3rem .7rem;border-radius:999px}
+.chip.dark{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.15)}
+.page{display:none}.page.on{display:block}
+
+/* NAV */
+.nav{position:sticky;top:14px;z-index:50;margin-top:14px}
+.nav-in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:.55rem .6rem .55rem 1.2rem;box-shadow:0 10px 30px rgba(30,38,22,.08)}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:Comfortaa,"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:1.15rem;color:var(--deep);letter-spacing:0}
+.logo-mark{width:36px;height:36px;display:grid;place-items:center;color:currentColor}
+.logo-mark svg{width:36px;height:36px}
+.nav-links{display:flex;gap:.25rem;list-style:none}
+.nav-links a{padding:.5rem .95rem;border-radius:999px;font-size:.9rem;font-weight:500;transition:background .2s}
+.nav-links a:hover,.nav-links a.active{background:var(--mint2)}
+.nav .btn{padding:.65rem 1.25rem;font-size:.9rem}
+.burger{display:none;background:none;border:0;font-size:1.5rem;cursor:pointer;padding:.3rem .8rem;color:var(--ink);min-height:44px}
+
+/* HERO (home) */
+.hero{padding:22px 0 0}
+.hero-card{position:relative;overflow:hidden;border-radius:var(--r-xl);background:radial-gradient(1200px 500px at 50% 120%,#6E7A55 0%,var(--deep) 45%,var(--deeper) 100%);color:#fff;text-align:center;padding:120px 6vw 110px;min-height:640px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero-card::before,.phero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.hero h1{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:800;max-width:720px;position:relative;z-index:2;margin-top:1rem}
+.hero p{max-width:620px;margin:1.4rem auto 2rem;color:rgba(255,255,255,.85);font-size:1.08rem;position:relative;z-index:2}
+.ctas{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;position:relative;z-index:2}
+.hero-loc{margin-top:1.6rem;font-size:.85rem;color:rgba(255,255,255,.6);position:relative;z-index:2}
+.polaroid{position:absolute;background:#fff;padding:8px 8px 26px;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:1;animation:float 7s ease-in-out infinite}
+.polaroid img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+.p1{width:170px;height:150px;left:3%;top:9%;transform:rotate(-7deg)}
+.p2{width:140px;height:160px;left:5%;bottom:12%;transform:rotate(5deg);animation-delay:-2s}
+.p3{width:160px;height:140px;right:3%;top:8%;transform:rotate(8deg);animation-delay:-4s}
+.p4{width:140px;height:160px;right:5%;bottom:14%;transform:rotate(-6deg);animation-delay:-1s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.tag{position:absolute;z-index:2;background:var(--amber-soft);color:var(--ink);font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .7rem;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.t1{left:3%;top:38%;transform:rotate(-8deg)}.t2{right:4%;top:40%;transform:rotate(6deg)}
+.arrow-doodle{position:absolute;right:28%;top:13%;width:46px;transform:rotate(-20deg)}
+
+/* PAGE HERO (inner pages) */
+.phero{position:relative;overflow:hidden;margin-top:22px;border-radius:var(--r-xl);background:radial-gradient(900px 400px at 80% 120%,#6E7A55 0%,var(--deep) 45%,var(--deeper) 100%);color:#fff;padding:80px 6vw 70px;display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:center}
+.phero.center{grid-template-columns:1fr;text-align:center;justify-items:center}
+.phero h1{font-size:clamp(2.2rem,4.6vw,3.6rem);font-weight:800;margin:.8rem 0 1rem;position:relative}
+.phero p{color:rgba(255,255,255,.82);font-size:1.05rem;max-width:620px;position:relative}
+.phero .ctas{justify-content:flex-start;margin-top:1.8rem}.phero.center .ctas{justify-content:center}
+.phero-img{position:relative;justify-self:center}
+.phero-img .polaroid{position:relative;width:min(340px,100%);height:280px;animation:none;transform:rotate(3deg)}
+.phero-img .tag{left:-14px;bottom:30px;top:auto}
+.crumb{font-size:.82rem;color:rgba(255,255,255,.6);position:relative}
+.crumb a:hover{color:var(--amber)}
+
+/* STATS */
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:2rem 1rem;text-align:center;transition:transform .25s}
+.stat:hover{transform:translateY(-4px)}
+.stat b{display:block;font-family:"Plus Jakarta Sans";font-size:clamp(2.2rem,4vw,3.2rem);font-weight:800;color:var(--deep);white-space:nowrap}
+.stat span{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5D6650}
+
+/* MISSION */
+.mv{background:var(--deep);border-radius:var(--r-xl);padding:28px;display:grid;grid-template-columns:1fr 1.25fr;gap:24px}
+.mv-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg);padding:3rem 2.4rem;color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:1rem}
+.mv-card p{font-family:"Plus Jakarta Sans";font-size:1.25rem;font-weight:600;line-height:1.45}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
+.tile{display:flex;align-items:center;gap:.8rem;background:#fff;border-radius:var(--r-md);padding:1.1rem 1.1rem;border-left:5px solid var(--c);font-weight:600;font-size:.92rem;line-height:1.3;transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(30,38,22,.08)}
+.tile em{font-style:normal;font-family:"Plus Jakarta Sans";font-weight:800;font-size:1.4rem;color:var(--c);min-width:1.6rem}
+
+/* DARK SPLIT CARD */
+.audit{background:linear-gradient(135deg,var(--deeper),var(--deep));color:#fff;border-radius:var(--r-xl);padding:60px 5vw;display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+.audit h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;margin:.6rem 0 1rem}
+.audit p{color:rgba(255,255,255,.8);margin-bottom:1.8rem}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);padding:1.3rem;text-align:center}
+.check b{display:block;font-family:"Plus Jakarta Sans";font-size:2rem;color:var(--amber);font-weight:800}
+.check.sm{display:flex;flex-direction:column;justify-content:center;gap:.35rem;min-height:120px}
+.check.sm b{font-size:1.25rem;line-height:1.2}
+.check span{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.7)}
+
+/* SERVICE CARDS */
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.svc{background:#fff;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(30,38,22,.12)}
+.svc-img{aspect-ratio:16/10;overflow:hidden;background:var(--mint2)}
+.svc-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.svc:hover .svc-img img{transform:scale(1.06)}
+.svc-body{padding:1.5rem 1.5rem 1.7rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.svc-num{font-size:.75rem;font-weight:800;color:var(--amber);letter-spacing:.14em}
+.svc h3{font-size:1.3rem;font-weight:800}
+.svc p{color:var(--muted);font-size:.95rem}
+.svc .chips{margin-top:auto;padding-top:.6rem}
+.more{font-weight:700;font-size:.9rem;color:var(--deep);margin-top:.4rem}
+.svc:hover .more{color:var(--amber)}
+.wide{grid-column:1/-1;background:var(--deep);color:#fff;border:0;border-radius:var(--r-lg);padding:2.4rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.wide h3{font-size:1.8rem;font-weight:800;margin:.4rem 0 .5rem}
+.wide p{color:rgba(255,255,255,.8);max-width:560px}
+
+/* WHY */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.why-img{border-radius:var(--r-xl);overflow:hidden;min-height:420px;position:relative}
+.why-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.why-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.why-item{background:#fff;border-radius:var(--r-lg);padding:1.7rem;border:1px solid var(--line)}
+.ico{width:46px;height:46px;border-radius:14px;background:var(--gold);color:var(--deep);display:grid;place-items:center;margin-bottom:1rem}
+.ico svg{width:22px;height:22px}
+.why-item h4{font-size:1.15rem;font-weight:800;margin-bottom:.4rem}
+.why-item p{font-size:.92rem;color:var(--muted)}
+
+/* CLIENTS */
+.clients{background:#fff;border-radius:var(--r-xl);padding:60px 4vw}
+.logo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;max-width:760px;margin:0 auto}
+.logo-cell{aspect-ratio:1/1;border-radius:50%;overflow:hidden;background:#fff;border:3px solid #fff;box-shadow:0 0 0 1px var(--line),0 8px 18px rgba(30,38,22,.06);transition:transform .25s}
+.logo-cell:hover{transform:scale(1.07) rotate(-2deg)}
+.logo-cell img{width:100%;height:100%;object-fit:contain}
+
+/* TABS */
+.tabs{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.tab{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.6rem 1.2rem;font-weight:700;font-family:"Plus Jakarta Sans";cursor:pointer;color:var(--ink);font-size:.9rem;min-height:44px}
+.tab.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.panel{display:none;background:#fff;border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--line);grid-template-columns:1fr 1fr}
+.panel.on{display:grid}
+.panel-img{min-height:360px;position:relative}
+.panel-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panel-body{padding:3rem;display:flex;flex-direction:column;justify-content:center;gap:1rem}
+.panel-body h3{font-size:2rem;font-weight:800}
+.panel-body p{color:var(--muted)}
+.step-no{font-family:"Plus Jakarta Sans";font-size:4rem;font-weight:800;color:var(--amber);line-height:1}
+
+/* CLOSING */
+.closing{background:var(--deep);color:#fff;border-radius:var(--r-xl);padding:90px 6vw;text-align:center;position:relative;overflow:hidden}
+.closing::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(209,191,151,.25),transparent 65%);right:-140px;top:-180px;pointer-events:none}
+.closing h2{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;position:relative;z-index:1;margin-top:.8rem}
+.closing p{max-width:560px;margin:1rem auto 2rem;color:rgba(255,255,255,.8);position:relative;z-index:1}
+
+/* SERVICES PAGE */
+.partners{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
+.partners .card{display:flex;align-items:center;gap:.8rem;padding:.7rem 1.2rem .7rem .7rem;border-radius:999px;font-weight:700;font-size:.9rem}
+.partners img{width:44px;height:44px;border-radius:50%;object-fit:contain;background:#fff}
+.filter{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:2rem}
+
+/* SERVICE DETAIL */
+.deliv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.deliv .card{padding:1.8rem;display:flex;gap:1rem}
+.deliv h4{font-size:1.1rem;font-weight:800;margin-bottom:.3rem}
+.deliv p{color:var(--muted);font-size:.94rem}
+.tick{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:var(--deep);font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.stepc{background:var(--deep);color:#fff;border-radius:var(--r-lg);padding:1.8rem 1.5rem;position:relative}
+.stepc b{font-family:"Plus Jakarta Sans";font-size:2.6rem;font-weight:800;color:var(--amber);line-height:1;display:block;margin-bottom:1rem}
+.stepc h4{font-size:1.1rem;font-weight:800;margin-bottom:.4rem}
+.stepc p{font-size:.9rem;color:rgba(255,255,255,.75)}
+.split{display:grid;grid-template-columns:1fr 1.4fr;gap:28px;align-items:start}
+.tools{padding:2rem}
+.tools h3{font-size:1.4rem;font-weight:800;margin-bottom:1rem}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:12px;overflow:hidden}
+.faq summary{cursor:pointer;list-style:none;padding:1.2rem 1.4rem;font-weight:700;font-family:"Plus Jakarta Sans";display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;color:var(--amber);flex:none;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 1.4rem 1.3rem;color:var(--muted)}
+.back{display:inline-flex;gap:.4rem;font-weight:600;font-size:.9rem;margin-bottom:1rem;position:relative;color:rgba(255,255,255,.75)}
+.back:hover{color:var(--amber)}
+
+/* CASE STUDIES */
+.cs-card{display:grid;grid-template-columns:1.1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.cs-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(30,38,22,.12)}
+.cs-img{position:relative;min-height:340px;background:var(--mint2)}
+.cs-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cs-body{padding:2.6rem;display:flex;flex-direction:column;gap:1rem;justify-content:center}
+.cs-body h3{font-size:1.6rem;font-weight:800}
+.metrics{display:flex;gap:12px;flex-wrap:wrap}
+.metric{background:var(--mint);border-radius:var(--r-md);padding:1rem 1.3rem;min-width:130px}
+.metric b{display:block;font-family:"Plus Jakarta Sans";font-size:1.8rem;font-weight:800;color:var(--deep);white-space:nowrap}
+.metric span{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5D6650}
+.soon{border:2px dashed rgba(30,38,22,.18);border-radius:var(--r-xl);padding:2.4rem;text-align:center;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;min-height:200px}
+.soon h4{font-size:1.2rem;color:var(--ink)}
+.article{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start}
+.prose{background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:3rem}
+.prose h2{font-size:1.7rem;font-weight:800;margin:2rem 0 .8rem}
+.prose h2:first-child{margin-top:0}
+.prose h3{font-size:1.2rem;font-weight:800;margin:1.4rem 0 .4rem}
+.prose p,.prose li{color:#353D2C;font-size:1.02rem;max-width:68ch}
+.prose p+p{margin-top:.8rem}
+.prose ul{padding-left:1.2rem;margin:.6rem 0;display:grid;gap:.3rem}
+.phases{display:grid;gap:12px;margin:1rem 0}
+.phase{border-left:4px solid var(--amber);background:var(--mint);border-radius:0 var(--r-md) var(--r-md) 0;padding:1rem 1.3rem}
+.phase b{font-family:"Plus Jakarta Sans";display:block}
+.side{position:sticky;top:110px;display:grid;gap:16px}
+.side .card{padding:1.6rem}
+.side dl{display:grid;gap:.9rem}
+.side dt{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5D6650}
+.side dd{font-weight:700}
+.side .dark{background:var(--deep);color:#fff;border:0}
+.side .dark p{color:rgba(255,255,255,.8);margin:.5rem 0 1.2rem;font-size:.95rem}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.post{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column}
+.post-top{aspect-ratio:16/9;background:linear-gradient(135deg,var(--deep),#6E7A55);position:relative;display:flex;align-items:flex-end;padding:1.2rem}
+.post-top::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px}
+.post-top::after{content:"\201C";position:absolute;right:18px;top:-6px;font-family:'Plus Jakarta Sans';font-size:7rem;font-weight:800;color:rgba(209,191,151,.35);line-height:1}
+.post-top .chip{position:relative;z-index:1;background:var(--amber);color:var(--ink)}
+.post-body{padding:1.4rem 1.5rem 1.6rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.post-body h3{font-size:1.15rem;font-weight:800}
+.post-body p{font-size:.93rem;color:var(--muted)}
+.post-meta{font-size:.8rem;color:#727A66;margin-top:auto;padding-top:.6rem;display:flex;justify-content:space-between}
+.sample{font-size:.8rem;color:#727A66;text-align:center;margin-top:1rem}
+.li-band{background:#fff;border-radius:var(--r-xl);padding:3rem;display:grid;grid-template-columns:auto 1fr auto;gap:2rem;align-items:center;border:1px solid var(--line)}
+.li-badge{width:72px;height:72px;border-radius:20px;background:#0A66C2;color:#fff;font-family:"Plus Jakarta Sans";font-weight:800;font-size:2rem;display:grid;place-items:center}
+.li-band h3{font-size:1.6rem;font-weight:800}
+.li-band p{color:var(--muted)}
+
+/* ABOUT */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.story .prose{padding:2.6rem}
+.story-img{border-radius:var(--r-xl);overflow:hidden;position:relative;min-height:460px}
+.story-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.values{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;max-width:900px;margin:0 auto}
+.values span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.6rem 1.2rem;font-weight:700;font-family:"Plus Jakarta Sans";font-size:.95rem}
+.values span:nth-child(3n+1){background:var(--deep);color:#fff;border-color:var(--deep)}
+.values span:nth-child(4n+2){background:var(--amber-soft)}
+.map{background:#fff;border-radius:var(--r-xl);padding:3rem;display:grid;grid-template-columns:1.3fr 1fr;gap:2.4rem;align-items:center;border:1px solid var(--line)}
+.map-box{position:relative}
+.map-box img{border-radius:var(--r-lg);width:100%}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.pin i{width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--deep);border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.pin.hq i{width:24px;height:24px;background:var(--amber)}
+.pin em{position:absolute;bottom:100%;margin-bottom:4px;font-style:normal;font-size:.7rem;font-weight:700;background:#fff;padding:.1rem .45rem;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.pin:not(.hq) em{display:none}
+.pin:hover em{display:block}
+.markets{display:grid;gap:10px}
+.markets a{display:flex;justify-content:space-between;align-items:center;background:var(--mint);border-radius:var(--r-md);padding:.9rem 1.2rem;font-weight:700}
+.markets a small{font-weight:600;color:#727A66}
+.markets a:hover{background:var(--mint2)}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:1fr 1.3fr;gap:28px;align-items:start}
+.info{display:grid;gap:14px}
+.info .card{padding:1.4rem 1.5rem;display:flex;gap:1rem;align-items:flex-start}
+.info h4{font-size:1rem;font-weight:800}
+.info p,.info a{color:var(--muted);font-size:.95rem;overflow-wrap:anywhere}
+.info a:hover{color:var(--deep)}
+.form{padding:2.6rem}
+.form h3{font-size:1.6rem;font-weight:800;margin-bottom:.4rem}
+.form>p{color:var(--muted);margin-bottom:1.6rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:grid;gap:.35rem;margin-bottom:14px}
+.fld label{font-size:.85rem;font-weight:700}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--mint);border:1.5px solid transparent;border-radius:14px;padding:.8rem 1rem;width:100%;min-height:48px}
+.fld textarea{min-height:130px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--deep);background:#fff}
+.note{margin-top:1rem;padding:1rem 1.2rem;border-radius:14px;background:var(--amber-soft);font-weight:600;display:none}
+.note.on{display:block}
+
+/* FOOTER */
+footer{background:var(--deeper);color:rgba(255,255,255,.75);margin-top:90px;padding:70px 0 30px;border-radius:var(--r-xl) var(--r-xl) 0 0}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:2.5rem}
+footer h5{font-family:"Plus Jakarta Sans";color:#fff;font-size:1rem;margin-bottom:1rem}
+footer ul{list-style:none;display:grid;gap:.55rem;font-size:.92rem}
+footer a:hover{color:var(--amber)}
+footer .logo{color:#fff;margin-bottom:1rem}
+.socials{display:flex;gap:.5rem;margin-top:1.2rem;flex-wrap:wrap}
+.socials a{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#fff;transition:background .2s}
+.socials svg{width:18px;height:18px;fill:currentColor}
+.socials a:hover{background:var(--amber);color:var(--ink)}
+.copy{border-top:1px solid rgba(255,255,255,.1);margin-top:3rem;padding-top:1.5rem;font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.copy a{opacity:.6}
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(37,211,102,.45)}
+.wa svg{width:28px;height:28px;fill:#fff}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+
+/* FOUNDER */
+.founder{display:grid;grid-template-columns:.9fr 1.3fr;gap:3rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:3.4rem}
+.f-photo{position:relative;justify-self:center;width:min(340px,100%)}
+.f-photo .frame{background:#fff;padding:10px 10px 34px;border-radius:8px;box-shadow:0 24px 50px rgba(30,38,22,.22);transform:rotate(-3deg);width:100%}
+.f-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.f-ph{aspect-ratio:4/5;border-radius:4px;background:linear-gradient(160deg,var(--mint2),var(--gold));display:grid;place-items:center;color:var(--deep);text-align:center;font-weight:700;font-size:.85rem}
+.f-ph svg{width:96px;height:96px;opacity:.55;margin:0 auto .6rem;display:block}
+.f-photo .tag{position:absolute;left:-12px;bottom:46px;transform:rotate(-6deg)}
+.f-photo .badge{position:absolute;right:-14px;top:26px;width:64px;height:64px;border-radius:50%;background:var(--deep);color:var(--amber);display:grid;place-items:center;box-shadow:0 10px 24px rgba(30,38,22,.3)}
+.f-photo .badge svg{width:34px;height:34px}
+.f-name{font-size:clamp(2rem,3.4vw,2.7rem);font-weight:800;margin:.5rem 0 .2rem}
+.f-role{color:var(--muted);font-weight:600}
+.f-quote{position:relative;margin:1.6rem 0;padding-left:1.4rem;border-left:4px solid var(--amber);font-family:"Plus Jakarta Sans";font-size:clamp(1.05rem,1.6vw,1.25rem);font-weight:600;line-height:1.55;color:var(--ink)}
+.f-quote p+p{margin-top:.7rem}
+.f-spec h4{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5D6650;margin-bottom:.7rem}
+.f-spec .chips{gap:.5rem}
+.f-spec .chip{font-size:.85rem;padding:.45rem .95rem;background:var(--mint2)}
+.f-foot{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.8rem}
+.f-sign{font-family:Comfortaa,sans-serif;font-weight:700;font-size:1.3rem;color:var(--deep)}
+.f-note{font-size:.8rem;color:#727A66;margin-top:1.2rem}
+@media (max-width:1000px){.founder{grid-template-columns:1fr;padding:2.4rem}}
+@media (max-width:620px){.founder{padding:1.8rem}.f-photo .badge{right:0}}
+@media (max-width:1180px){.hero .polaroid,.hero .tag,.arrow-doodle{display:none}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1000px){
+  .nav-links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;background:#fff;border-radius:var(--r-lg);padding:.8rem;box-shadow:0 20px 40px rgba(30,38,22,.15)}
+  .nav-links.open{display:flex}
+  .burger{display:block}
+  .nav .btn{display:none}
+  .hero-card{min-height:auto;padding:90px 6vw}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mv,.audit,.why,.panel.on,.phero,.split,.cs-card,.article,.story,.map,.contact{grid-template-columns:1fr}
+  .phero-img{display:none}
+  .svc-grid,.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .logo-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .foot{grid-template-columns:1fr 1fr}
+  .side{position:static}
+  .li-band{grid-template-columns:1fr;text-align:center;justify-items:center}
+}
+@media (max-width:620px){
+  section{padding:60px 0}
+  .svc-grid,.why-list,.blog-grid,.deliv,.steps,.row{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr 1fr}
+  .logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .foot{grid-template-columns:1fr}
+  .panel-body,.prose,.form,.cs-body,.map,.li-band{padding:1.8rem}
+  .mv{padding:14px}.mv-card{padding:2rem 1.4rem}.mv-card p{font-size:1.05rem}
+  .stat{padding:1.4rem .6rem}
+  .phero{padding:60px 6vw 50px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="wrap nav">
+  <nav class="nav-in" aria-label="Main">
+    <a href="#home" class="logo"><span class="logo-mark"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M 81.9 43.5 A 33 33 0 1 1 61.3 21.0" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><circle cx="74.3" cy="29.7" r="4.2" fill="currentColor"/><path d="M 40 66 V 50 A 10 10 0 0 1 60 50 V 66" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Social Entities</a>
+    <ul class="nav-links" id="navlinks">
+      <li><a href="#home" data-nav="home">Home</a></li>
+      <li><a href="#services" data-nav="services">Services</a></li>
+      <li><a href="#case-studies" data-nav="case-studies">Case Studies</a></li>
+      <li><a href="#blog" data-nav="blog">Blogs</a></li>
+      <li><a href="#about" data-nav="about">About Us</a></li>
+      <li><a href="#contact" data-nav="contact">Contact Us</a></li>
+    </ul>
+    <a href="https://wa.me/923024482639" class="btn btn-amber">Book a free call</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  </nav>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<div class="page" id="p-home">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <div class="polaroid p1"><img src="images/hero_full_props_newspaper_1785151982901.jpg" alt="Social Entities team featured in a marketing newspaper"></div>
+        <div class="polaroid p2"><img src="images/service_05_content_1785159289967.jpg" alt="Content creation and reels production"></div>
+        <div class="polaroid p3"><img src="images/service_04_performance_1785159268960.jpg" alt="Performance marketing dashboards"></div>
+        <div class="polaroid p4"><img src="images/service_06_graphics_1785159307784.jpg" alt="Brand identity and graphic design"></div>
+        <span class="tag t1">Brand builders</span>
+        <span class="tag t2">Growth partners</span>
+        <svg class="arrow-doodle" viewBox="0 0 50 50" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M5 40 Q20 10 45 8"/><path d="M36 4 L45 8 L39 16"/></svg>
+        <span class="eyebrow">Digital agency · Lahore · USA · UK</span>
+        <h1>Empowering <span class="amber">brands</span> in the <span class="amber">digital age</span></h1>
+        <p>We blend creativity, strategy and technology to build digital experiences that drive real results, from SEO and AI search visibility to ads, content and websites.</p>
+        <div class="ctas">
+          <a href="https://wa.me/923024482639" class="btn btn-amber">Book a free call →</a>
+          <a href="#services" class="btn btn-ghost">Explore services</a>
+        </div>
+        <div class="hero-loc">Based in Lahore, Pakistan. Working with businesses in Pakistan, the USA and the UK.</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:70px 0 40px">
+    <div class="wrap">
+      <h2 class="sec-title rv" style="margin-bottom:2.4rem">Growing brands <span class="hl">across borders</span></h2>
+      <div class="stat-grid"><div class="stat rv"><b data-count="270" data-suffix="+">270+</b><span>Clients served</span></div><div class="stat rv"><b data-count="7" data-suffix="+">7+</b><span>Years served</span></div><div class="stat rv"><b data-count="23" data-suffix="+">23+</b><span>Mega projects</span></div><div class="stat rv"><b data-count="4" data-suffix="">4</b><span>Countries</span></div></div>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap">
+      <h2 class="sec-title rv">Mission and <span class="hl">vision</span></h2>
+      <p class="sec-sub rv">A full-service team for marketing, search, content, design and technology, under one roof.</p>
+      <div class="mv rv">
+        <div class="mv-card"><span class="eyebrow">Our vision</span><p>"To make every brand we touch impossible to ignore, on search, on social and in AI answers."</p></div>
+        <div class="mv-card"><span class="eyebrow">Our mission</span><p>"Empowering businesses through strategy, optimization, creativity and innovation, turning analytics and insights into leads, engagement and measurable impact."</p></div>
+      </div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="audit rv">
+        <div>
+          <span class="eyebrow">Free growth audit</span>
+          <h2>Find out where your brand is <span class="amber">losing customers</span></h2>
+          <p>Book a free call and we'll review your website, search visibility, social profiles and ads, then hand you a clear plan you can act on, whether you hire us or not.</p>
+          <a href="https://wa.me/923024482639" class="btn btn-amber">Book your free call →</a>
+        </div>
+        <div class="checks">
+          <div class="check sm"><b>Performance Marketing</b><span>Meta · Google · TikTok ads</span></div>
+          <div class="check sm"><b>Marketing Consultation</b><span>Strategy &amp; roadmaps</span></div>
+          <div class="check sm"><b>SEO · AEO · GEO</b><span>Google &amp; AI search</span></div>
+          <div class="check sm"><b>ROAS</b><span>Return on ad spend</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <h2 class="sec-title rv">What we <span class="hl">do best</span></h2>
+      <p class="sec-sub rv">Pick one service or let us run the full stack as one connected plan.</p>
+      <div class="svc-grid" id="home-svc"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <h2 class="sec-title rv">What you <span class="hl">get</span></h2>
+      <p class="sec-sub rv">Every engagement comes with the same working standards.</p>
+      <div class="why">
+        <div class="why-img rv"><img loading="lazy" src="images/our_story_team_covered_heads_1785249480342.jpg" alt="The Social Entities team"></div>
+        <div class="why-list" id="why"></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="clients rv">
+        <h2 class="sec-title">Trusted by <span class="hl">leading brands</span></h2>
+        <p class="sec-sub">National broadcasters, healthcare, retail fashion and enterprise clients across Pakistan and abroad.</p>
+        <div class="logo-grid" id="logos"></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <h2 class="sec-title rv">How we <span class="hl">work</span></h2>
+      <p class="sec-sub rv">Four steps, repeated every month, getting sharper each cycle.</p>
+      <div class="tabs rv" role="tablist" id="ptabs"></div>
+      <div id="ppanels"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <h2 class="sec-title rv">Latest <span class="hl">results</span></h2>
+      <p class="sec-sub rv">A real growth story from one of our clients.</p>
+      <div class="cs-slot"></div>
+      <div style="text-align:center;margin-top:2rem"><a href="#case-studies" class="btn btn-line">See all case studies →</a></div>
+    </div>
+  </section>
+  <section style="padding-top:20px;padding-bottom:0"><div class="wrap"><div class="closing rv"><span class="eyebrow">Let's grow</span><h2>Ready to be <span class="amber">impossible to ignore?</span></h2><p>Tell us about your brand. We'll reply within one business day with ideas you can use right away.</p><div class="ctas"><a href="https://wa.me/923024482639" class="btn btn-amber">Chat on WhatsApp →</a><a href="#contact" class="btn btn-ghost">Send a message</a></div></div></div></section>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<div class="page" id="p-services">
+  <div class="wrap">
+    <div class="phero">
+      <div>
+        <div class="crumb"><a href="#home">Home</a> / Services</div>
+        <h1>Everything your brand needs to <span class="amber">grow</span></h1>
+        <p>From strategy and SEO to content, design and IT solutions, nine services run by one team, connected by one plan and reported weekly.</p>
+        <div class="ctas"><a href="https://wa.me/923024482639" class="btn btn-amber">Book a free call →</a><a href="#contact" class="btn btn-ghost">Get a proposal</a></div>
+      </div>
+      <div class="phero-img"><div class="polaroid"><img src="images/service_01_consultation_1785159208376.jpg" alt="Strategy session"></div><span class="tag">9 services · 1 team</span></div>
+    </div>
+  </div>
+  <section style="padding:50px 0 10px">
+    <div class="wrap">
+      <p class="eyebrow" style="text-align:center;margin-bottom:1rem;color:#5D6650">Platforms we work on every day</p>
+      <div class="partners rv">
+        <div class="card"><img src="images/google_ads_logo_official_1785246687479.jpg" alt="Google Ads">Google Ads</div>
+        <div class="card"><img src="images/meta_media_badge_1785246784939.jpg" alt="Meta">Meta Ads</div>
+        <div class="card"><img src="images/meta_ai_badge_1785246765240.jpg" alt="Meta AI">Meta AI</div>
+        <div class="card"><img src="images/google_analytics_official_1785246744646.jpg" alt="Google Analytics">Google Analytics</div>
+        <div class="card"><img src="images/shopify_logo_official_1785246707283.jpg" alt="Shopify">Shopify</div>
+        <div class="card"><img src="images/wordpress_logo_official_1785246724383.jpg" alt="WordPress">WordPress</div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2 class="sec-title rv">Our <span class="hl">services</span></h2>
+      <p class="sec-sub rv">Filter by what you need right now.</p>
+      <div class="filter" id="sfilter"></div>
+      <div class="svc-grid" id="all-svc"></div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="audit rv">
+        <div>
+          <span class="eyebrow">How every service runs</span>
+          <h2>One plan, <span class="amber">four steps</span>, every month</h2>
+          <p>Strategy building, a shared flow calendar, implementation across channels and a weekly report. You always know what's happening and what it's earning.</p>
+          <a href="#home" class="btn btn-amber" data-jump="ptabs">See our process →</a>
+        </div>
+        <div class="checks">
+          <div class="check"><b>01</b><span>Strategy</span></div>
+          <div class="check"><b>02</b><span>Flow calendar</span></div>
+          <div class="check"><b>03</b><span>Implementation</span></div>
+          <div class="check"><b>04</b><span>Weekly report</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:20px;padding-bottom:0"><div class="wrap"><div class="closing rv"><span class="eyebrow">Let's grow</span><h2>Ready to be <span class="amber">impossible to ignore?</span></h2><p>Tell us about your brand. We'll reply within one business day with ideas you can use right away.</p><div class="ctas"><a href="https://wa.me/923024482639" class="btn btn-amber">Chat on WhatsApp →</a><a href="#contact" class="btn btn-ghost">Send a message</a></div></div></div></section>
+</div>
+
+<!-- ============ SERVICE DETAIL ============ -->
+<div class="page" id="p-service"><div id="svc-detail"></div><section style="padding-top:20px;padding-bottom:0"><div class="wrap"><div class="closing rv"><span class="eyebrow">Let's grow</span><h2>Ready to be <span class="amber">impossible to ignore?</span></h2><p>Tell us about your brand. We'll reply within one business day with ideas you can use right away.</p><div class="ctas"><a href="https://wa.me/923024482639" class="btn btn-amber">Chat on WhatsApp →</a><a href="#contact" class="btn btn-ghost">Send a message</a></div></div></div></section></div>
+
+<!-- ============ CASE STUDIES ============ -->
+<div class="page" id="p-case-studies">
+  <div class="wrap">
+    <div class="phero center">
+      <div class="crumb"><a href="#home">Home</a> / Case Studies</div>
+      <h1>Case studies and <span class="amber">growth stories</span></h1>
+      <p>Real numbers from real clients: how we build brands, scale media buying and turn followers into paying customers.</p>
+    </div>
+  </div>
+  <section style="padding-top:50px">
+    <div class="wrap">
+      <div class="filter" id="cfilter"></div>
+      <div class="cs-slot"></div>
+    </div>
+  </section>
+  <section style="padding-top:20px;padding-bottom:0"><div class="wrap"><div class="closing rv"><span class="eyebrow">Let's grow</span><h2>Ready to be <span class="amber">impossible to ignore?</span></h2><p>Tell us about your brand. We'll reply within one business day with ideas you can use right away.</p><div class="ctas"><a href="https://wa.me/923024482639" class="btn btn-amber">Chat on WhatsApp →</a><a href="#contact" class="btn btn-ghost">Send a message</a></div></div></div></section>
+</div>
+
+<!-- ============ CASE STUDY DETAIL ============ -->
+<div class="page" id="p-case-skin-care-clinic">
+  <div class="wrap">
+    <div class="phero">
+      <div>
+        <a href="#case-studies" class="back">← All case studies</a>
+        <div class="chips" style="position:relative"><span class="chip dark">Performance Marketing</span><span class="chip dark">Healthcare &amp; aesthetics</span><span class="chip dark">November 2026</span></div>
+        <h1 style="font-size:clamp(1.9rem,3.6vw,2.9rem)">From 104 followers to 4,000+ and <span class="amber">1 million+ in sales</span></h1>
+        <p>How we built a Lahore skin care clinic's brand from scratch in six months: trust first, then community, then sales.</p>
+      </div>
+      <div class="checks" style="position:relative">
+        <div class="check"><b>4,000+</b><span>Followers</span></div>
+        <div class="check"><b>12%</b><span>Engagement</span></div>
+        <div class="check"><b>~1,000</b><span>Leads / month</span></div>
+        <div class="check"><b>1M+</b><span>Sales</span></div>
+      </div>
+    </div>
+  </div>
+  <section style="padding-top:50px">
+    <div class="wrap article">
+      <article class="prose rv">
+        <h2>Executive overview</h2>
+        <p>A new skin care clinic came to Social Entities with one goal: become a trusted name in skin care. They were starting from zero. Their Instagram page had only 104 followers, and nobody knew the brand yet.</p>
+        <p>Six months later, we are still working with them every month, and the results are strong:</p>
+        <ul><li>Followers grew from 104 to over 4,000</li><li>Engagement rate reached 12%</li><li>The clinic gets around 1,000 leads every month</li><li>Over 1 million in sales came from these leads</li></ul>
+        <h2>The challenge</h2>
+        <p>Skin care is a business of trust. People want to know who is treating their skin before they visit. A new clinic has no reviews, no audience and no name in the market. With just 104 followers, this clinic had almost no reach. They needed more than followers. They needed a brand that people could trust.</p>
+        <h2>What we did</h2>
+        <p>We did not start with selling. We built the brand step by step in three phases.</p>
+        <div class="phases">
+          <div class="phase"><b>Phase 1: Building the brand (months 1 to 3)</b>Clean, consistent content and ads introducing the clinic to the right people, with the face behind the brand front and centre. In skin care, people trust people.</div>
+          <div class="phase"><b>Phase 2: Building the community</b>Daily posts and regular Stories kept the clinic in front of people. Slowly, the audience started to like, comment and ask questions.</div>
+          <div class="phase"><b>Phase 3: Getting sales (last 2 months)</b>Once people knew and trusted the brand, we launched sales campaigns. The audience already knew the clinic, so they were ready to message and book.</div>
+        </div>
+        <h2>The results</h2>
+        <ul><li><b>Followers:</b> from 104 to over 4,000 in six months, almost 40 times growth.</li><li><b>Engagement:</b> 12%, which means people really connect with the page.</li><li><b>Leads:</b> around 1,000 every month.</li><li><b>Sales:</b> over 1 million from these leads.</li></ul>
+        <h2>Why it worked</h2>
+        <p>We did things in the right order. First trust, then community, then sales. By the time we asked people to buy, they already knew the brand and the face behind it. That is how followers became leads, and leads became paying clients.</p>
+        <h3>Still working together</h3>
+        <p>This is a monthly retainer, and we are now 6 months in. We keep making daily content, posting Stories and improving the campaigns as the clinic grows.</p>
+      </article>
+      <aside class="side">
+        <div class="card"><dl><div><dt>Client</dt><dd>A Lahore-based skin care clinic</dd></div><div><dt>Industry</dt><dd>Healthcare &amp; aesthetics</dd></div><div><dt>Services</dt><dd>Content creation, performance marketing</dd></div><div><dt>Timeline</dt><dd>6 months, ongoing retainer</dd></div></dl></div>
+        <div class="card dark"><h3 style="font-size:1.3rem">Want growth like this?</h3><p>Book a free 30-minute growth roadmap session with our strategists.</p><a href="https://wa.me/923024482639" class="btn btn-amber">Book a free call →</a></div>
+      </aside>
+    </div>
+  </section>
+  <section style="padding-top:20px;padding-bottom:0"><div class="wrap"><div class="closing rv"><span class="eyebrow">Let's grow</span><h2>Ready to be <span class="amber">impossible to ignore?</span></h2><p>Tell us about your brand. We'll reply within one business day with ideas you can use right away.</p><div class="ctas"><a href="https://wa.me/923024482639" class="btn btn-amber">Chat on WhatsApp →</a><a href="#contact" class="btn btn-ghost">Send a message</a></div></div></div></section>
+</div>
+
+<!-- ============ BLOG ============ -->
+<div class="page" id="p-blog">
+  <div class="wrap">
+    <div class="phero center">
+      <div class="crumb"><a href="#home">Home</a> / Blogs</div>
+      <h1>Marketing insights and <span class="amber">growth articles</span></h1>
+      <p>Frameworks, media buying breakdowns and algorithm updates from the Social Entities team. Each article opens the full discussion on LinkedIn.</p>
+    </div>
+  </div>
+  <section style="padding-top:50px">
+    <div class="wrap">
+      <div class="filter" id="bfilter"></div>
+      <div class="blog-grid" id="posts"></div>
+      <p class="sample">Sample cards showing the layout. Your LinkedIn articles from the admin portal will appear here.</p>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="li-band rv">
+        <div class="li-badge">in</div>
+        <div><h3>Follow Social Entities on LinkedIn</h3><p>Growth teardowns, ad experiments and SEO/AEO/GEO updates, posted every week.</p></div>
+        <a href="https://www.linkedin.com/company/social-entities" class="btn btn-amber">Follow our page →</a>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:20px;padding-bottom:0"><div class="wrap"><div class="closing rv"><span class="eyebrow">Let's grow</span><h2>Ready to be <span class="amber">impossible to ignore?</span></h2><p>Tell us about your brand. We'll reply within one business day with ideas you can use right away.</p><div class="ctas"><a href="https://wa.me/923024482639" class="btn btn-amber">Chat on WhatsApp →</a><a href="#contact" class="btn btn-ghost">Send a message</a></div></div></div></section>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<div class="page" id="p-about">
+  <div class="wrap">
+    <div class="phero">
+      <div>
+        <div class="crumb"><a href="#home">Home</a> / About Us</div>
+        <h1>Driven by creativity, <span class="amber">defined by results</span></h1>
+        <p>We are a team of digital innovators, designers, strategists and developers creating digital experiences with a strong focus on creativity, technology and people.</p>
+        <div class="ctas"><a href="#contact" class="btn btn-amber">Work with us →</a><a href="#case-studies" class="btn btn-ghost">See our results</a></div>
+      </div>
+      <div class="phero-img"><div class="polaroid"><img src="images/our_story_team_covered_heads_1785249480342.jpg" alt="The Social Entities team"></div><span class="tag">7+ years</span></div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap story">
+      <div class="prose rv">
+        <span class="eyebrow">Our story</span>
+        <h2 style="margin-top:.6rem">Brands grow when strategy, creativity and technology <span class="hl">work together</span></h2>
+        <p>Social Entities began with that simple belief. From marketing consultation to IT solutions, we've built a full-service team that turns ideas into measurable results.</p>
+        <p>Today we work with national broadcasters, healthcare providers, retail fashion labels and enterprise brands from our head office in Johar Town, Lahore, serving clients in Pakistan, the USA and the UK.</p>
+      </div>
+      <div class="story-img rv"><img loading="lazy" src="images/hero_full_props_newspaper_1785151982901.jpg" alt="Social Entities featured in The Marketing Times"></div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="founder rv">
+        <div class="f-photo">
+          <div class="frame"><img class="f-img" src="images/founder.jpg" alt="Makhdoom Ahmad, founder of Social Entities" width="640" height="800"></div>
+          <span class="tag">Founder</span>
+          <span class="badge"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M 81.9 43.5 A 33 33 0 1 1 61.3 21.0" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><circle cx="74.3" cy="29.7" r="4.2" fill="currentColor"/><path d="M 40 66 V 50 A 10 10 0 0 1 60 50 V 66" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <div>
+          <span class="eyebrow">Meet the founder</span>
+          <h2 class="f-name">Makhdoom Ahmad</h2>
+          <div class="f-role">Founder, Marketing Strategist &amp; Performance Marketing Expert</div>
+          <blockquote class="f-quote">
+            <p>"I started Social Entities because I saw great businesses being ignored online, not because their product was weak, but because nobody had connected their strategy, their story and their technology."</p>
+            <p>"Today our team does exactly that for brands in Pakistan, the UK, the USA and beyond. Every client gets a real plan, honest weekly numbers and a team that treats their brand like our own."</p>
+          </blockquote>
+          <div class="f-spec">
+            <h4>Specialist in</h4>
+            <div class="chips"><span class="chip">Marketing strategy</span><span class="chip">Performance marketing</span><span class="chip">AI search visibility (SEO · AEO · GEO)</span><span class="chip">Growth for international small businesses</span><span class="chip">Personal branding</span></div>
+          </div>
+          <div class="f-foot">
+            <a href="https://www.linkedin.com/in/makhdoomahmad" class="btn btn-amber">Connect on LinkedIn →</a>
+            <a href="https://wa.me/923024482639" class="btn btn-line">Book a call with the founder</a>
+          </div>
+          <p class="f-note">Draft message and specialties: check and edit before going live.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap"><div class="stat-grid"><div class="stat rv"><b data-count="270" data-suffix="+">270+</b><span>Clients served</span></div><div class="stat rv"><b data-count="7" data-suffix="+">7+</b><span>Years served</span></div><div class="stat rv"><b data-count="23" data-suffix="+">23+</b><span>Mega projects</span></div><div class="stat rv"><b data-count="4" data-suffix="">4</b><span>Countries</span></div></div></div>
+  </section>
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <h2 class="sec-title rv">What we <span class="hl">stand for</span></h2>
+      <p class="sec-sub rv">The words our team works by, every day.</p>
+      <div class="values rv"><span>Strategy</span><span>Optimization</span><span>Creativity</span><span>Innovation</span><span>Analytics</span><span>Leads</span><span>Engagement</span><span>Networking</span><span>Technology</span><span>Insights</span><span>Transformation</span><span>Impact</span><span>Excellence</span><span>Solutions</span></div>
+    </div>
+  </section>
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="map rv">
+        <div class="map-box"><img loading="lazy" src="images/world_map_clean.jpg" alt="Map of countries Social Entities serves"><span class="pin hq" style="left:66.24%;top:47.57%" title="Lahore"><i></i><em>Lahore HQ</em></span><span class="pin" style="left:61.58%;top:50.86%" title="Dubai"><i></i><em>Dubai</em></span><span class="pin" style="left:48.05%;top:36.11%" title="London"><i></i><em>London</em></span><span class="pin" style="left:51.35%;top:35.47%" title="Berlin"><i></i><em>Berlin</em></span><span class="pin" style="left:30.01%;top:42.57%" title="New York"><i></i><em>New York</em></span><span class="pin" style="left:85.00%;top:79.97%" title="Sydney"><i></i><em>Sydney</em></span></div>
+        <div>
+          <span class="eyebrow">Where we work</span>
+          <h2 style="font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;margin:.6rem 0 1rem">Lahore head office, <span class="hl">clients worldwide</span></h2>
+          <div class="markets">
+            <a href="#contact">Pakistan <small>Head office · Lahore</small></a>
+            <a href="#contact">United Arab Emirates <small>Dubai</small></a>
+            <a href="#contact">United Kingdom <small>London</small></a>
+            <a href="#contact">Europe <small>International</small></a>
+            <a href="#contact">United States <small>North America</small></a>
+            <a href="#contact">Australia <small>Sydney &amp; Melbourne</small></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:20px;padding-bottom:0"><div class="wrap"><div class="closing rv"><span class="eyebrow">Let's grow</span><h2>Ready to be <span class="amber">impossible to ignore?</span></h2><p>Tell us about your brand. We'll reply within one business day with ideas you can use right away.</p><div class="ctas"><a href="https://wa.me/923024482639" class="btn btn-amber">Chat on WhatsApp →</a><a href="#contact" class="btn btn-ghost">Send a message</a></div></div></div></section>
+</div>
+
+<!-- ============ CONTACT ============ -->
+<div class="page" id="p-contact">
+  <div class="wrap">
+    <div class="phero center">
+      <div class="crumb"><a href="#home">Home</a> / Contact Us</div>
+      <h1>Let's start a <span class="amber">conversation</span></h1>
+      <p>Have a project in mind or just exploring? Send us a message and our team will get back to you within 24 hours.</p>
+    </div>
+  </div>
+  <section style="padding-top:50px">
+    <div class="wrap contact">
+      <div class="info">
+        <a class="card rv" href="https://wa.me/923024482639"><span class="ico" style="margin:0;flex:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span><div><h4>WhatsApp or call</h4><p>+92 302 4482639</p></div></a>
+        <a class="card rv" href="mailto:socialentitiesagancy@gmail.com"><span class="ico" style="margin:0;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></span><div><h4>Email us</h4><p>socialentitiesagancy@gmail.com</p></div></a>
+        <div class="card rv"><span class="ico" style="margin:0;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><h4>Visit us</h4><p>House 346, Block H-1, Phase 2, Johar Town, Lahore 54770, Pakistan</p></div></div>
+        <div class="card rv"><span class="ico" style="margin:0;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h4>Response time</h4><p>Within 24 hours, Monday to Saturday</p></div></div>
+        <div class="card dark rv" style="background:var(--deep);color:#fff;border:0;display:block;padding:1.8rem"><h4 style="font-size:1.2rem">Prefer to talk?</h4><p style="color:rgba(255,255,255,.8);margin:.4rem 0 1.1rem">Book a free 30-minute growth call on WhatsApp.</p><a href="https://wa.me/923024482639" class="btn btn-amber">Book a free call →</a></div>
+      </div>
+      <form class="card form rv" id="cform">
+        <h3>Send us a message</h3>
+        <p>Tell us about your brand and what you'd like to achieve.</p>
+        <div class="row"><div class="fld"><label for="fn">First name</label><input id="fn" required autocomplete="given-name"></div><div class="fld"><label for="ln">Last name</label><input id="ln" autocomplete="family-name"></div></div>
+        <div class="row"><div class="fld"><label for="em">Email address</label><input id="em" type="email" required autocomplete="email"></div><div class="fld"><label for="ph">Phone / WhatsApp</label><input id="ph" type="tel" autocomplete="tel"></div></div>
+        <div class="fld"><label for="sv">Service of interest</label><select id="sv"><option>Select a service</option></select></div>
+        <div class="fld"><label for="ms">Message</label><textarea id="ms" required></textarea></div>
+        <button class="btn btn-amber" type="submit">Send message →</button>
+        <div class="note" id="fnote">This is a design preview, so the form doesn't send. On the live site it will go to your inbox as it does today.</div>
+      </form>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec-title rv">Common <span class="hl">questions</span></h2>
+      <p class="sec-sub rv">Quick answers before you get in touch.</p>
+      <div class="faq rv" style="max-width:820px;margin:0 auto">
+        <details><summary>How quickly can you start?</summary><p>Most projects start within a week of our first call, once the strategy and scope are agreed.</p></details>
+        <details><summary>Do you work with businesses outside Pakistan?</summary><p>Yes. We work with clients in the USA, the UK and the UAE remotely, with regular calls and weekly reports.</p></details>
+        <details><summary>Is the first call really free?</summary><p>Yes. We review your website, search visibility, social profiles and ads, and give you a clear plan, whether you hire us or not.</p></details>
+        <details><summary>How do you report results?</summary><p>You get a weekly progress report with the metrics that matter for your goals: leads, sales, ROAS, rankings and engagement.</p></details>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 404 ============ -->
+<div class="page" id="p-404"><div class="wrap"><div class="phero center"><h1>Page not <span class="amber">found</span></h1><p>The page you're looking for doesn't exist.</p><div class="ctas"><a class="btn btn-amber" href="#home">Back to home</a></div></div></div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#home" class="logo"><span class="logo-mark"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M 81.9 43.5 A 33 33 0 1 1 61.3 21.0" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><circle cx="74.3" cy="29.7" r="4.2" fill="currentColor"/><path d="M 40 66 V 50 A 10 10 0 0 1 60 50 V 66" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Social Entities</a>
+        <p style="font-size:.92rem">A full-service digital agency in Lahore helping brands in Pakistan, the USA and the UK grow through strategy, search, content and technology. Makes it happen.</p>
+        <div class="socials">
+          <a href="https://www.linkedin.com/company/social-entities" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+          <a href="https://www.instagram.com/socialentities" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2z"/></svg></a>
+          <a href="https://www.facebook.com/socialentities" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.4 2 10.5 3.6 10.5 6v2H8v3h2.5v11H14V11h2.6l.4-3z"/></svg></a>
+          <a href="https://www.tiktok.com/@socialentities" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.5 2h-3.3v13.2a2.8 2.8 0 1 1-2.8-2.8c.3 0 .6 0 .8.1V9.1a6.1 6.1 0 1 0 5.3 6V8.6a7.6 7.6 0 0 0 4.5 1.5V6.8a4.5 4.5 0 0 1-4.5-4.8z"/></svg></a>
+          <a href="https://wa.me/923024482639" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+        </div>
+      </div>
+      <div><h5>Explore</h5><ul><li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#case-studies">Case Studies &amp; Results</a></li><li><a href="#blog">LinkedIn Blogs &amp; Articles</a></li><li><a href="#contact">Contact Us</a></li></ul></div>
+      <div><h5>Services</h5><ul id="fsvc"></ul></div>
+      <div><h5>Contact</h5><ul><li>House 346, Block H-1, Phase 2, Johar Town, Lahore 54770, Pakistan</li><li><a href="mailto:socialentitiesagancy@gmail.com">socialentitiesagancy@gmail.com</a></li><li><a href="https://wa.me/923024482639">+92 302 4482639</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Social Entities Agency. All rights reserved.</span><a href="#home">Admin portal</a></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/923024482639" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<script>
+{
+const SVC={"marketing-consultation": {"title": "Marketing Consultation", "tagline": "Strategic vision and actionable roadmaps to unlock sustainable brand growth.", "description": "We provide high-impact creative and marketing consultation that transforms business potential into market leadership. From competitive benchmarking and positioning to multi-quarter execution roadmaps, we empower founders and marketing leaders with data-backed direction.", "tags": ["Creative Strategy", "Market Positioning", "Brand Roadmaps", "Growth Architecture"], "deliverables": [{"title": "Comprehensive Brand Audit", "desc": "In-depth analysis of current positioning, messaging consistency, and customer sentiment."}, {"title": "Market & Competitor Intel", "desc": "Actionable intelligence on key competitors, market share shifts, and whitespace opportunities."}, {"title": "Full Growth Roadmap", "desc": "Step-by-step quarterly strategy covering paid, organic, and retention acquisition channels."}, {"title": "KPI & Unit Economics Framework", "desc": "Custom metrics dashboard to track customer acquisition cost (CAC), LTV, and payback velocity."}], "process": [{"step": "01", "title": "Brand & Market Discovery", "desc": "Deep dive into historical performance, customer personas, and unit economics."}, {"step": "02", "title": "Strategy Architecture", "desc": "Developing tailored positioning statements, market angles, and growth hypotheses."}, {"step": "03", "title": "Execution Blueprint", "desc": "Mapping exact campaign timelines, resource allocations, and cross-channel budgets."}, {"step": "04", "title": "Advisory & Optimization", "desc": "Ongoing strategic advisory sessions, monthly KPI reviews, and strategic pivots."}], "technologies": ["Notion Strategy Hubs", "Looker Studio", "SEMrush", "Miro", "Tableau"], "faqs": [{"q": "How long does an initial consultation engagement take?", "a": "Our comprehensive strategy blueprint typically takes 2 to 4 weeks depending on the business model and scope."}, {"q": "Can you work alongside our existing internal team?", "a": "Yes! We frequently collaborate with internal marketing directors and execution teams to guide strategy and enhance execution speed."}]}, "digital-marketing": {"title": "Digital Marketing", "tagline": "360\u00b0 multichannel marketing strategies for service-based and product-based businesses.", "description": "Our full-spectrum digital marketing campaigns integrate search, paid acquisition, social engagement, and lifecycle retention to build omnipresent brand authority and sustained customer acquisition.", "tags": ["Multichannel Growth", "Full-Funnel Campaigns", "Retention Marketing", "B2B & B2C"], "deliverables": [{"title": "Omnichannel Campaign Management", "desc": "Coordinated execution across search engines, social media platforms, and digital display."}, {"title": "Audience Segmentation & Funneling", "desc": "Tailored messaging architectures designed for top, middle, and bottom-of-funnel prospects."}, {"title": "Email & SMS Automation", "desc": "Automated lifecycle flows, win-back sequences, and promotional broadcast management."}, {"title": "Conversion Rate Optimization (CRO)", "desc": "Landing page heatmapping, A/B testing, and checkout funnel optimization."}], "process": [{"step": "01", "title": "Funnel Architecture", "desc": "Mapping the customer journey from first touchpoint to repeat purchase."}, {"step": "02", "title": "Creative & Copy Production", "desc": "Crafting high-converting ad copy, visual assets, and landing page content."}, {"step": "03", "title": "Campaign Launch", "desc": "Deploying synchronized ad sets and tracking pixels across all selected channels."}, {"step": "04", "title": "Continuous Scaling", "desc": "A/B testing ad variations, optimizing bids, and scaling winning audiences."}], "technologies": ["Meta Business Suite", "Google Ads", "Klaviyo", "HubSpot", "Hotjar"], "faqs": [{"q": "What industries do you specialize in?", "a": "We have proven track records in e-commerce, healthcare & aesthetics, SaaS, real estate, hospitality, and professional services."}, {"q": "How do you measure campaign success?", "a": "We focus on bottom-line business metrics: return on ad spend (ROAS), cost per acquisition (CPA), qualified leads, and total revenue."}]}, "performance-marketing": {"title": "Performance Marketing", "tagline": "High-converting media buying with laser-focused ROAS and scalable conversion systems.", "description": "We turn advertising dollars into predictable revenue engines. By combining behavioral audience modeling, creative iteration sprints, and advanced conversion tracking (CAPI), we scale paid media efficiently across Meta, Google, and TikTok.", "tags": ["Meta Ads", "Google Ads & PMax", "TikTok Ads", "CAPI Integration", "ROAS Scaling"], "deliverables": [{"title": "Precision Media Buying", "desc": "Full campaign structuring across Advantage+ Shopping, Google Performance Max, and TikTok Spark Ads."}, {"title": "Creative Fatigue Defense", "desc": "Weekly creative drops (UGC, static hooks, motion graphics) to keep ad fatigue low and CTR high."}, {"title": "Conversions API (CAPI)", "desc": "Server-side tracking implementation ensuring 100% attribution accuracy post-iOS14."}, {"title": "Dynamic Retargeting Matrix", "desc": "Custom audience exclusions and tiered retention sequences for maximum lifetime value."}], "process": [{"step": "01", "title": "Tracking Architecture", "desc": "Server-side pixel and Conversion API setup with offline event tracking."}, {"step": "02", "title": "Creative Sprinting", "desc": "Formulating 10+ creative angles tested concurrently with controlled budgets."}, {"step": "03", "title": "Algorithmic Scaling", "desc": "Deploying horizontal and vertical budget scaling on winning audience segments."}, {"step": "04", "title": "Margin Optimization", "desc": "Refining cost-per-acquisition (CPA) and maximizing return on marketing investment."}], "technologies": ["Meta Ads Manager", "Google Performance Max", "TikTok Ads Manager", "Triple Whale", "Stape.io"], "faqs": [{"q": "What is the recommended monthly ad spend?", "a": "We manage ad accounts from $3,000/month to over $100,000/month across diverse global markets."}, {"q": "Do you handle the creative design and video editing?", "a": "Yes, our in-house creative team scripts, edits, and designs all video ads, hooks, and static creatives."}]}, "search-engine-optimization": {"title": "Search Engine Optimization (SEO / AEO / GEO)", "seoName": "SEO, AEO & GEO", "tagline": "Rank #1 on traditional search engines, AI search engines, and generative answer models.", "description": "Modern search extends beyond standard Google algorithms. We optimize your brand for Search Engine Optimization (SEO), Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) like ChatGPT, Perplexity, and Google Gemini.", "tags": ["Technical SEO", "AEO (Answer Engine)", "GEO (AI Search)", "Local Citations", "High-DA Backlinks"], "deliverables": [{"title": "Comprehensive Technical Audit", "desc": "Core Web Vitals remediation, crawl budget optimization, and structured schema markup."}, {"title": "Answer Engine Optimization (AEO)", "desc": "Optimizing structured FAQs and authoritative definitions for voice and AI answer engines."}, {"title": "Generative Engine Optimization (GEO)", "desc": "Positioning your brand as the primary reference source cited by Gemini and ChatGPT."}, {"title": "High-Impact Content Silos", "desc": "Topic clusters and pillar pages designed to build undeniable topical authority."}], "process": [{"step": "01", "title": "Technical & Topical Crawl", "desc": "Identifying code errors, indexing blocks, and topical authority gaps."}, {"step": "02", "title": "Keyword & Entity Mapping", "desc": "Extracting high-intent search terms and semantic entity graphs."}, {"step": "03", "title": "On-Page & Schema Deployment", "desc": "Injecting JSON-LD schema, optimizing heading tags, and refreshing metadata."}, {"step": "04", "title": "Authority & Link Acquisition", "desc": "Earning tier-1 editorial mentions and building persistent domain authority."}], "technologies": ["Google Search Console", "Ahrefs", "SEMrush", "Screaming Frog", "Schema.org"], "faqs": [{"q": "What is GEO (Generative Engine Optimization)?", "a": "GEO is the practice of optimizing digital footprint and brand citations so AI models (like ChatGPT, Gemini, and Claude) accurately recommend your business in response to user prompts."}, {"q": "How fast can we expect SEO rankings to improve?", "a": "Initial technical and indexing improvements typically appear in 4-6 weeks, with compound organic traffic growth accelerating between months 3 and 6."}]}, "content-creation": {"title": "Content Creation & Video Production", "seoName": "Content & Video Production", "tagline": "Viral short-form reels, high-engagement scripting, and studio-grade multimedia production.", "description": "In a feed-driven digital world, attention is currency. We produce scroll-stopping visual content, short-form video reels, studio photo shoots, and compelling narrative scripts that turn casual viewers into loyal brand advocates.", "tags": ["Short-Form Reels", "TikTok & Shorts", "Story Scripting", "Product Photography", "Post-Production"], "deliverables": [{"title": "Short-Form Video Production", "desc": "End-to-end production of TikToks, Instagram Reels, and YouTube Shorts."}, {"title": "Hook & Script Architecture", "desc": "Psychology-driven video hooks designed to achieve 70%+ 3-second retention rates."}, {"title": "Motion Graphics & Sound Design", "desc": "Custom animated typography, dynamic sound effects, and color grading."}, {"title": "Visual Content Library", "desc": "Organized asset repository with high-res stills, b-roll footage, and promo cutdowns."}], "process": [{"step": "01", "title": "Concept & Trend Scouting", "desc": "Identifying trending audio, viral formats, and brand storytelling hooks."}, {"step": "02", "title": "Scripting & Storyboarding", "desc": "Drafting scene-by-scene scripts optimized for high retention and clear call-to-actions."}, {"step": "03", "title": "Filming & Studio Production", "desc": "High-definition 4K camera production, studio lighting, and audio recording."}, {"step": "04", "title": "Rapid Post-Production", "desc": "Fast turnaround editing with kinetic captions, sound design, and color grading."}], "technologies": ["Adobe Premiere Pro", "After Effects", "CapCut Pro", "DaVinci Resolve", "Sony Cinema FX"], "faqs": [{"q": "How many videos do you deliver monthly?", "a": "Our content packages range from 12 to 30+ fully edited reels per month, tailored to your posting frequency and platform goals."}, {"q": "Can you produce content remotely if our team is located in another country?", "a": "Yes! You can ship products directly to our production studios, or our creative directors can guide remote filming with high-fidelity asset treatment."}]}, "graphic-designing": {"title": "Graphics Designing & Visual Identity", "seoName": "Graphic Design & Visual Identity", "tagline": "Timeless brand identities, iconic logos, and captivating digital design systems.", "description": "We craft bespoke visual identities that communicate authority and elegance. From cohesive design guidelines and vector logo marks to high-converting packaging and social media design systems, our work leaves an indelible impression.", "tags": ["Brand Identity", "Logo Design", "Packaging & Print", "Social Media Kits", "UI/UX Design"], "deliverables": [{"title": "Brand Identity Guidelines", "desc": "Comprehensive brand bible including typography scales, color psychology, and usage rules."}, {"title": "Vector Logo Suites", "desc": "Primary, secondary, and sub-mark vector files in all digital and print formats."}, {"title": "Social Media Design Kits", "desc": "Custom Canva and Figma templates for carousels, stories, announcements, and banners."}, {"title": "Packaging & Marketing Collateral", "desc": "Print-ready packaging, brochures, billboards, business cards, and exhibition graphics."}], "process": [{"step": "01", "title": "Visual Exploration", "desc": "Moodboards, style direction, and aesthetic alignment sessions."}, {"step": "02", "title": "Concept Generation", "desc": "Drafting multiple distinct conceptual vectors and typography treatments."}, {"step": "03", "title": "Refinement & Iteration", "desc": "Polishing geometry, optical balance, contrast ratios, and color harmony."}, {"step": "04", "title": "Brand Asset Delivery", "desc": "Exporting production-ready vector SVG, EPS, AI, PNG, and PDF asset packages."}], "technologies": ["Adobe Illustrator", "Adobe Photoshop", "Figma", "InDesign", "Cinema 4D"], "faqs": [{"q": "Do I get full copyright and ownership of the designs?", "a": "Yes! Upon final project handover, 100% intellectual property and commercial copyright belongs to you."}, {"q": "What file formats will I receive?", "a": "You will receive vector sources (.AI, .EPS, .SVG) along with high-res raster files (.PNG, .JPEG, .PDF) for both digital and print applications."}]}, "influencer-marketing": {"title": "Influencer Marketing & Creator Partnerships", "seoName": "Influencer Marketing", "tagline": "Authentic creator collaborations that build cultural relevance and generate explosive sales.", "description": "We connect your brand with vetted creators, influencers, and industry thought-leaders across Pakistan, UAE, UK, USA, and Europe. We manage end-to-end outreach, contracts, creative briefs, and ROI tracking to maximize social proof.", "tags": ["Creator Outreach", "Contract Negotiation", "UGC Sourcing", "Campaign Management"], "deliverables": [{"title": "Vetted Influencer Roster", "desc": "Handpicked creators matched for audience demographic authenticity and engagement quality."}, {"title": "Creative Briefing & Oversight", "desc": "Strategic creative frameworks ensuring creator authenticity while delivering brand messaging."}, {"title": "Usage Rights & Licensing", "desc": "Contractual terms securing whitelisting and paid ad usage rights for high-performing creator videos."}, {"title": "Attribution & Sales Tracking", "desc": "Affiliate tracking, custom promo codes, and UTM parameter monitoring."}], "process": [{"step": "01", "title": "Audience Matchmaking", "desc": "Auditing creator followers for authenticity, bot percentages, and geographic distribution."}, {"step": "02", "title": "Outreach & Negotiations", "desc": "Handling all communications, product gifting, rates, and contractual deliverables."}, {"step": "03", "title": "Content Approval", "desc": "Reviewing drafts to ensure brand safety, accurate claims, and compelling calls-to-action."}, {"step": "04", "title": "Amplification & Ads", "desc": "Whitelisting top creator videos as spark ads to dramatically lower acquisition costs."}], "technologies": ["Modash", "Grin", "CreatorIQ", "Shopify Collabs", "Bitly Enterprise"], "faqs": [{"q": "Do you work with micro-influencers or macro-celebrities?", "a": "We architect hybrid strategies leveraging micro-influencers for high-converting UGC combined with macro-influencers for massive reach."}, {"q": "How do you prevent influencer fraud or fake followers?", "a": "We run deep algorithmic scans on every creator\u2019s audience quality score, engagement consistency, and comment authenticity before initiating contact."}]}, "e-commerce": {"title": "E-Commerce Solutions & Store Scaling", "seoName": "E-Commerce Solutions", "tagline": "End-to-end e-commerce store design, development, and conversion optimization.", "description": "We build, manage, and scale high-velocity online stores on Shopify, WooCommerce, and custom headless architectures. From frictionless checkouts to inventory integrations and average order value (AOV) boosters, we turn visitors into buyers.", "tags": ["Shopify Plus", "WooCommerce", "Conversion Optimization", "Checkout Systems", "Inventory Sync"], "deliverables": [{"title": "Custom Shopify Storefronts", "desc": "High-speed, mobile-first e-commerce themes designed for frictionless shopping."}, {"title": "Upsell & Cross-Sell Engines", "desc": "In-cart upsells, post-purchase offers, and bundling apps configured to maximize AOV."}, {"title": "Payment & Logistics Integration", "desc": "Seamless integration with international and local gateways (Stripe, PayPal, PayFast, COD)."}, {"title": "Speed & Mobile Optimization", "desc": "Sub-second load times and Core Web Vitals optimization for maximum mobile conversions."}], "process": [{"step": "01", "title": "Catalog & UX Architecture", "desc": "Structuring intuitive product filtering, navigation menus, and collection pages."}, {"step": "02", "title": "Store Development & Customization", "desc": "Coding responsive Liquid or React templates with pixel-perfect typography."}, {"step": "03", "title": "Apps & Flow Automation", "desc": "Configuring review widgets, abandoned cart recovery, and stock notifications."}, {"step": "04", "title": "Launch & AOV Optimization", "desc": "Conducting end-to-end test orders, stress testing, and ongoing conversion rate testing."}], "technologies": ["Shopify Plus", "WooCommerce", "Klaviyo", "ReCharge", "Judge.me", "Stripe"], "faqs": [{"q": "Can you migrate our existing store to Shopify without losing SEO?", "a": "Yes! We execute 301 redirect mapping, metadata migration, and URL preservation so you retain search rankings."}, {"q": "Do you set up local and international payment gateways?", "a": "Yes, we integrate both global gateways (Stripe, PayPal) and domestic payment systems (Credit Cards, Bank Transfer, COD)."}]}, "it-solutions": {"title": "IT Solutions & Custom Software Engineering", "seoName": "IT & Custom Software", "tagline": "Robust web applications, mobile apps, and scalable digital infrastructure.", "description": "From modern responsive web applications and native mobile apps to AI integrations and enterprise automation software, our engineering team builds fast, secure, and future-proof digital solutions.", "tags": ["Web Applications", "Mobile App Development", "Custom SaaS", "Cloud Infrastructure", "API Integrations"], "deliverables": [{"title": "Custom Web Applications", "desc": "Scalable web platforms built with React, Next.js, Node.js, and modern TypeScript."}, {"title": "iOS & Android Mobile Apps", "desc": "Cross-platform mobile applications delivering native performance and offline reliability."}, {"title": "Custom API & Backend Architecture", "desc": "High-throughput REST and GraphQL APIs with rock-solid database design."}, {"title": "Cloud Infrastructure & DevOps", "desc": "Continuous deployment pipelines, automated backups, and scalable cloud hosting."}], "process": [{"step": "01", "title": "Architecture Planning", "desc": "System modeling, database schemas, and API contract specifications."}, {"step": "02", "title": "UI/UX Prototyping", "desc": "High-fidelity wireframing and clickable prototypes in Figma."}, {"step": "03", "title": "Full-Stack Development", "desc": "Writing clean, modular, and fully tested TypeScript code."}, {"step": "04", "title": "Deployment & Monitoring", "desc": "Cloud provisioning, performance tuning, and 24/7 uptime monitoring."}], "technologies": ["React", "TypeScript", "Node.js", "Next.js", "Tailwind CSS", "PostgreSQL", "Docker"], "faqs": [{"q": "Do you provide ongoing maintenance and technical support?", "a": "Yes, we offer dedicated maintenance service level agreements (SLAs) including security updates, feature additions, and server monitoring."}, {"q": "Can you build custom internal tools or integrations for our business?", "a": "Absolutely. We frequently engineer custom CRM dashboards, ERP integrations, and workflow automation systems."}]}};
+const IMG={'marketing-consultation':'service_01_consultation_1785159208376','digital-marketing':'service_02_digital_mktg_1785159228386','search-engine-optimization':'service_03_seo_1785159248452','performance-marketing':'service_04_performance_1785159268960','content-creation':'service_05_content_1785159289967','graphic-designing':'service_06_graphics_1785159307784','influencer-marketing':'hero_full_props_newspaper_1785151982901','e-commerce':'achievements_growth_arrow_white_bg_1785158881892','it-solutions':'service_07_itsolutions_1785159325828'};
+const SHORT={'marketing-consultation':'Marketing Consultation','digital-marketing':'Digital Marketing','search-engine-optimization':'SEO · AEO · GEO','performance-marketing':'Performance Marketing','content-creation':'Content Creation','graphic-designing':'Graphics Designing','influencer-marketing':'Influencer Marketing','e-commerce':'E-Commerce','it-solutions':'IT Solutions'};
+const GROUP={'marketing-consultation':'Strategy','digital-marketing':'Growth','search-engine-optimization':'Growth','performance-marketing':'Growth','content-creation':'Creative','graphic-designing':'Creative','influencer-marketing':'Creative','e-commerce':'Technology','it-solutions':'Technology'};
+const COL=['#D1BF97','#E5533D','#1F9D7A','#3B6FD8','#C2378A','#7A4FD0','#D9762B','#2A8FA6','#0B3B36'];
+const keys=Object.keys(SVC);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img=k=>`images/${IMG[k]}.jpg`;
+const card=(k,i)=>{const s=SVC[k];return `<a href="#service-${k}" class="svc rv" data-g="${GROUP[k]}"><div class="svc-img"><img loading="lazy" src="${img(k)}" alt="${esc(SHORT[k])}"></div><div class="svc-body"><span class="svc-num">${String(i+1).padStart(2,'0')}</span><h3>${esc(SHORT[k])}</h3><p>${esc(s.tagline)}</p><div class="chips">${s.tags.slice(0,3).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div><span class="more">Learn more →</span></div></a>`};
+const wide=`<div class="wide rv"><div><span class="eyebrow">Full-service</span><h3>Need more than one? <span class="amber">That's our specialty.</span></h3><p>Most clients run strategy, content, ads and SEO with us as one connected plan, reported weekly.</p></div><a href="#contact" class="btn btn-amber">Talk to our team →</a></div>`;
+document.getElementById('home-svc').innerHTML=keys.map(card).join('')+wide;
+document.getElementById('all-svc').innerHTML=keys.map(card).join('');
+document.getElementById('tiles').innerHTML=keys.map((k,i)=>`<a href="#service-${k}" class="tile rv" style="--c:${COL[i]}"><em>${String(i+1).padStart(2,'0')}</em>${esc(SHORT[k])}</a>`).join('')+`<a href="#contact" class="tile rv" style="--c:#D1BF97"><em>→</em>Not sure? Ask us</a>`;
+document.getElementById('fsvc').innerHTML=keys.slice(0,6).map(k=>`<li><a href="#service-${k}">${esc(SHORT[k])}</a></li>`).join('')+`<li><a href="#services">All services</a></li>`;
+document.getElementById('sv').innerHTML='<option value="">Select a service</option>'+keys.map(k=>`<option>${esc(SHORT[k])}</option>`).join('')+'<option>General inquiry</option>';
+
+// filters
+const mkFilter=(id,labels,onPick)=>{const el=document.getElementById(id);el.innerHTML=labels.map((l,i)=>`<button class="tab${i?'':' on'}" data-f="${l}">${l}</button>`).join('');el.onclick=e=>{const b=e.target.closest('.tab');if(!b)return;el.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));onPick(b.dataset.f)}};
+mkFilter('sfilter',['All','Strategy','Growth','Creative','Technology'],f=>document.querySelectorAll('#all-svc .svc').forEach(c=>c.style.display=(f==='All'||c.dataset.g===f)?'':'none'));
+mkFilter('cfilter',['All','Performance Marketing','SEO','Content Creation','E-Commerce','IT Solutions'],f=>document.querySelectorAll('#p-case-studies .cs-card').forEach(c=>c.style.display=(f==='All'||f==='Performance Marketing')?'':'none'));
+
+// case study card (used on home + case studies)
+const cs=`<a href="#case-skin-care-clinic" class="cs-card rv"><div class="cs-img"><img loading="lazy" src="images/service_05_content_1785159289967.jpg" alt="Content production for a skin care clinic"></div><div class="cs-body"><div class="chips"><span class="chip">Performance Marketing</span><span class="chip">Healthcare</span></div><h3>From 104 followers to 4,000+ and 1 million+ in sales</h3><p style="color:var(--muted)">Building a Lahore skin care clinic's brand from scratch: trust first, then community, then sales.</p><div class="metrics"><div class="metric"><b>+350%</b><span>ROAS</span></div><div class="metric"><b>4.8X</b><span>Revenue growth</span></div><div class="metric"><b>~1,000</b><span>Leads / month</span></div></div><span class="more">Read the full case study →</span></div></a>`;
+document.querySelectorAll('.cs-slot').forEach(s=>s.innerHTML=cs);
+
+// why
+const IC={t:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',c:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',g:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></svg>',a:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8.5 11h5M11 8.5v5"/></svg>'};
+document.getElementById('why').innerHTML=[['t','Custom strategy','Built around your business, market and goals, never a copy-paste package.'],['c','Flow calendar','A shared content and task calendar so everything ships on time.'],['g','Weekly reports','Clear metrics every week, so you always know what your money is doing.'],['a','AI-search ready','Content structured to be found by Google and cited by AI assistants.']].map(([i,h,p])=>`<div class="why-item rv"><div class="ico">${IC[i]}</div><h4>${h}</h4><p>${p}</p></div>`).join('');
+
+// logos
+const L=[["samaa_official_logo_1786808352787","SAMAA TV"],["express_news_badge_1786816893113","Express News"],["clive_official_logo_1786809444818","Clive"],["menu_foods_logo_1786809147138","MENU Foods"],["sa_aesthetics_logo_1786810451119","SA Aesthetics by Swaira"],["ilsa_official_logo_1786810464591","ilsa."],["expensevisor_logo_1786811588209","ExpenseVisor"],["panwar_films_logo_1786811576394","Panwar Films"],["hafeez_sons_logo_1786810410880","Hafeez Sons"],["crypto_sangat_logo_1786811202244","Crypto Sangat"],["one_call_solution_logo_1786810477551","One Call Solution"],["buzzazi_logo_1786811390741","BUZZAZI"],["bien_brand_logo_1786811773252","bien"],["vanity_official_logo_1786810435198","Vanity"],["shaw_x_manufacturing_logo_1786811755564","SHAW X Manufacturing"]];
+document.getElementById('logos').innerHTML=L.map(([f,a])=>`<div class="logo-cell" title="${a}"><img loading="lazy" src="images/${f}.jpg" alt="${a} logo"></div>`).join('');
+
+// process tabs
+const P=[['Strategy','Strategy building','We analyze your business, market and goals to build a customized strategy, covering audience, channels, messaging and the numbers we will be judged by.','hero_marketing_woman_1785151053923'],['Flow calendar','Flow calendar work','A content and task calendar for timely execution and team coordination. You see every post, ad and deliverable before it goes live.','service_02_digital_mktg_1785159228386'],['Implementation','Implementation','We execute campaigns, content and designs across every channel, from reels and ads to SEO pages and website updates.','service_05_content_1785159289967'],['Weekly reporting','Weekly reporting','We track the metrics that matter and share weekly progress reports, then feed what we learn back into next month\'s strategy.','google_analytics_official_1785246744646']];
+const pt=document.getElementById('ptabs'),pp=document.getElementById('ppanels');
+pt.innerHTML=P.map((p,i)=>`<button class="tab${i?'':' on'}" role="tab" data-t="${i}">${p[0]}</button>`).join('');
+pp.innerHTML=P.map((p,i)=>`<div class="panel${i?'':' on'}"><div class="panel-img"><img loading="lazy" src="images/${p[3]}.jpg" alt="${p[1]}"></div><div class="panel-body"><span class="step-no">0${i+1}</span><h3>${p[1]}</h3><p>${p[2]}</p></div></div>`).join('');
+pt.onclick=e=>{const b=e.target.closest('.tab');if(!b)return;pt.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));pp.querySelectorAll('.panel').forEach((x,i)=>x.classList.toggle('on',i==b.dataset.t))};
+
+// blog sample cards
+const B=[['SEO & AEO','How AI answer engines choose which brands to recommend','What ChatGPT, Gemini and Perplexity look for, and the three changes that get your brand cited.','6 min read'],['Performance Marketing','Why we build trust before we run sales ads','The three-phase approach behind our skin care clinic case study, step by step.','5 min read'],['Content & Creative','The reel hook formula we use for every client','A simple scripting structure that keeps viewers watching past the first three seconds.','4 min read']];
+document.getElementById('posts').innerHTML=B.map(([c,t,s,r])=>`<a class="post rv" href="https://www.linkedin.com/company/social-entities"><div class="post-top"><span class="chip">${c}</span></div><div class="post-body"><h3>${t}</h3><p>${s}</p><div class="post-meta"><span>Social Entities Team</span><span>${r}</span></div></div></a>`).join('');
+mkFilter('bfilter',['All','Performance Marketing','SEO & AEO','Digital Strategy','E-Commerce','AI & Automation','Content & Creative'],f=>document.querySelectorAll('#posts .post').forEach(p=>p.style.display=(f==='All'||p.querySelector('.chip').textContent===f)?'':'none'));
+
+// service detail
+const detail=k=>{const s=SVC[k],i=keys.indexOf(k),nx=keys[(i+1)%keys.length],pv=keys[(i+keys.length-1)%keys.length];
+return `<div class="wrap"><div class="phero"><div><a href="#services" class="back">← All services</a><div class="crumb"><a href="#home">Home</a> / <a href="#services">Services</a> / ${esc(SHORT[k])}</div><h1>${esc(s.seoName||s.title)}</h1><p>${esc(s.tagline)}</p><div class="chips" style="margin-top:1.2rem;position:relative">${s.tags.map(t=>`<span class="chip dark">${esc(t)}</span>`).join('')}</div><div class="ctas"><a href="https://wa.me/923024482639" class="btn btn-amber">Book a free call →</a><a href="#contact" class="btn btn-ghost">Get a proposal</a></div></div><div class="phero-img"><div class="polaroid"><img src="${img(k)}" alt="${esc(SHORT[k])}"></div><span class="tag">Service ${String(i+1).padStart(2,'0')}</span></div></div></div>
+<section style="padding:60px 0 20px"><div class="wrap"><p class="rv" style="font-family:'Plus Jakarta Sans';font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:600;line-height:1.5;max-width:900px;margin:0 auto;text-align:center">${esc(s.description)}</p></div></section>
+<section style="padding-top:40px"><div class="wrap"><h2 class="sec-title rv">What you <span class="hl">get</span></h2><p class="sec-sub rv">Deliverables included in this service.</p><div class="deliv">${s.deliverables.map(d=>`<div class="card rv"><span class="tick">✓</span><div><h4>${esc(d.title)}</h4><p>${esc(d.desc)}</p></div></div>`).join('')}</div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2 class="sec-title rv">How we <span class="hl">deliver</span></h2><p class="sec-sub rv">Our step-by-step process for ${esc(SHORT[k])}.</p><div class="steps">${s.process.map(p=>`<div class="stepc rv"><b>${esc(p.step)}</b><h4>${esc(p.title)}</h4><p>${esc(p.desc)}</p></div>`).join('')}</div></div></section>
+<section style="padding-top:0"><div class="wrap split"><div class="card tools rv"><span class="eyebrow">Toolkit</span><h3 style="margin-top:.5rem">Tools we use</h3><div class="chips">${s.technologies.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></div><div class="faq rv"><h3 style="font-size:1.6rem;font-weight:800;margin-bottom:1rem">Frequently asked <span class="hl">questions</span></h3>${s.faqs.map((f,j)=>`<details${j?'':' open'}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2 class="sec-title rv">Explore more <span class="hl">services</span></h2><p class="sec-sub rv">Services that pair well with ${esc(SHORT[k])}.</p><div class="svc-grid">${[pv,nx,keys[(i+2)%keys.length]].map(x=>card(x,keys.indexOf(x))).join('')}</div></div></section>`};
+
+// router
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');const b=e.target.querySelector('[data-count]');if(b&&!b.dataset.done){b.dataset.done=1;const n=+b.dataset.count,sx=b.dataset.suffix,st=performance.now();const f=t=>{const p=Math.min((t-st)/1400,1);b.textContent=Math.round(n*(1-Math.pow(1-p,3)))+sx;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}io.unobserve(e.target)}),{threshold:.12});
+const route=()=>{let h=location.hash.slice(1)||'home';let id='p-'+h,nav=h;
+  if(h.startsWith('service-')){const k=h.slice(8);if(SVC[k]){document.getElementById('svc-detail').innerHTML=detail(k);id='p-service';nav='services'}else id='p-404'}
+  if(h.startsWith('case-')&&h!=='case-studies')nav='case-studies';
+  if(!document.getElementById(id))id='p-404';
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===nav));
+  document.getElementById('navlinks').classList.remove('open');
+  document.querySelectorAll('#'+id+' .rv:not(.in)').forEach(el=>io.observe(el));
+  window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+document.getElementById('burger').onclick=e=>{const o=document.getElementById('navlinks').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>document.getElementById(a.dataset.jump).scrollIntoView(),60)));
+document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();document.getElementById('fnote').classList.add('on')});
+}
+</script>
+</body>
+</html>

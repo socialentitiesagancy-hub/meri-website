@@ -29,6 +29,7 @@ const officeJsonLd = {
   parentOrganization: { '@id': ORG_ID },
 };
 import { ArrowLeft, MapPin, Globe, CheckCircle2, Phone, Mail, ArrowRight, MessageCircle } from 'lucide-react';
+import { Button, Highlight, PageHero } from '../components/public/DesignSystem';
 
 interface LocationInfo {
   name: string;
@@ -152,6 +153,13 @@ export const LocationDetail: React.FC = () => {
   if (!location) return <NotFound />;
   const isOffice = Boolean(location.headOffice);
   const market = location.market ?? location.country;
+  const highlightedPlace = [location.country, location.market].find(
+    (place): place is string => Boolean(place && location.heading.includes(place))
+  );
+  const headingParts = highlightedPlace ? location.heading.split(highlightedPlace) : [];
+  const heading = highlightedPlace ? (
+    <>{headingParts[0]}<Highlight>{highlightedPlace}</Highlight>{headingParts.slice(1).join(highlightedPlace)}</>
+  ) : location.heading;
 
   return (
     <main className="flex-1 bg-white font-sans pt-8 sm:pt-12 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-12 max-w-[1380px] mx-auto w-full select-none">
@@ -161,37 +169,19 @@ export const LocationDetail: React.FC = () => {
         noindex={location.noindex ? 'follow' : undefined}
       />
 
-      {/* Breadcrumb Navigation */}
-      <div className="flex items-center justify-between mb-8 pb-4 border-b border-stone-200/70">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-[#5B6A50] hover:text-[#4a5840] font-bold text-[14px] sm:text-[15px] bg-stone-50 border border-stone-200 px-4 py-2 rounded-full transition-all shadow-2xs hover:shadow-xs"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Home</span>
-        </Link>
-        <span className="text-xs sm:text-sm font-semibold text-stone-500 uppercase tracking-wider flex items-center gap-1.5">
-          <Globe className="w-4 h-4 text-[#5B6A50]" />
-          <span>Global Footprint</span>
-        </span>
-      </div>
-
-      {/* Hero Section */}
-      <div className="mb-14 max-w-4xl">
-        <div className="inline-flex items-center gap-2 bg-[#5B6A50]/10 text-[#5B6A50] font-bold px-4 py-1.5 rounded-full text-xs sm:text-sm mb-5 uppercase tracking-wider">
-          <MapPin className="w-4 h-4" />
-          <span>{isOffice ? `Regional Presence • ${location.country}` : `Serving Clients in ${market}`}</span>
-        </div>
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0F1A34] tracking-tight leading-[1.1] mb-5">
-          {location.heading}
-        </h1>
-        <p className="text-lg sm:text-xl font-semibold text-[#5B6A50] mb-4">
-          {location.tagline}
-        </p>
-        <p className="text-base sm:text-lg text-stone-600 leading-relaxed mb-8">
-          {location.overview}
-          {!isOffice && ` We work with businesses in ${market} remotely from our Lahore office.`}
-        </p>
+      <PageHero
+        breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Locations' }, { label: location.country }]}
+        eyebrow={isOffice ? `Regional presence · ${location.country}` : `Serving clients in ${market}`}
+        title={heading}
+        intro={<>{location.tagline}<br /><br />{location.overview}{!isOffice && ` We work with businesses in ${market} remotely from our Lahore office.`}</>}
+        actions={
+          <>
+            <Button to="/contact">{isOffice ? `Start a project in ${location.country}` : 'Start your project'}</Button>
+            <Button href="https://wa.me/923024482639" target="_blank" rel="noopener noreferrer" variant="ghost">WhatsApp consultation</Button>
+          </>
+        }
+        className="mb-14"
+      />
 
         {/* Head Office Highlight if exists */}
         {location.headOffice && (
@@ -228,25 +218,6 @@ export const LocationDetail: React.FC = () => {
           </div>
         )}
 
-        {/* Primary CTA */}
-        <div className="flex items-center gap-4 flex-wrap">
-          <Link
-            to="/contact"
-            className="bg-[#5B6A50] hover:bg-[#4e5c44] text-white px-8 py-3.5 sm:py-4 rounded-full font-bold text-[15px] sm:text-[16px] inline-flex items-center gap-3 transition-all shadow-sm group hover:scale-102 active:scale-98"
-          >
-            <span>{isOffice ? `Start Project in ${location.country}` : 'Start Your Project'}</span>
-            <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-          </Link>
-          <a
-            href="https://wa.me/923024482639"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border border-[#5B6A50] text-[#5B6A50] hover:bg-[#5B6A50] hover:text-white px-6 py-3.5 rounded-full font-bold text-[15px] transition-all shadow-2xs"
-          >
-            WhatsApp Consultation
-          </a>
-        </div>
-      </div>
 
       {/* Services in this Location */}
       <section className="mb-16 sm:mb-20">

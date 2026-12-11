@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Button, Card } from './public/DesignSystem';
 
 interface ServiceCardData {
   id: string;
@@ -236,15 +237,15 @@ export const ServiceCardsGrid: React.FC = () => {
   ];
 
   return (
-    <section className="w-full bg-white py-8 sm:py-12 lg:py-16 font-sans select-none">
+    <section className="w-full bg-[#F5F5EF] py-8 sm:py-12 lg:py-16 font-sans select-none">
       <div className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* 3x3 Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 lg:gap-x-10 gap-y-20 lg:gap-y-22 pt-10 pb-8">
           {services.map((service) => (
-            <div
+            <Card
               key={service.id}
-              className="relative bg-white rounded-[4px] border-[2.5px] sm:border-[3px] border-[#536245] pt-14 sm:pt-16 pb-9 sm:pb-10 px-5 sm:px-7 flex flex-col items-center text-center justify-between transition-all duration-300 group"
+              className="se-card--service relative pt-14 sm:pt-16 pb-9 sm:pb-10 px-5 sm:px-7 flex flex-col items-center text-center justify-between transition-all duration-300 group"
             >
               {/* Top Center Circular Badge with Icon (Exact match to reference) */}
               <div className="absolute -top-11 sm:-top-12 left-1/2 -translate-x-1/2 w-22 h-22 sm:w-24 sm:h-24 rounded-full bg-[#536245] flex items-center justify-center transition-transform duration-300 group-hover:scale-105 z-10 shadow-xs">
@@ -264,10 +265,7 @@ export const ServiceCardsGrid: React.FC = () => {
               </div>
 
               {/* Bottom Center Pill Button with Exact Olive-to-Gold Gradient */}
-              <Link
-                to="/contact"
-                className="absolute -bottom-5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#536245] via-[#85946C] to-[#C5B487] hover:brightness-105 text-white font-black text-[12px] sm:text-[13px] tracking-wider uppercase px-6 sm:px-7 py-2 sm:py-2.5 rounded-full flex items-center gap-2 shadow-xs transition-transform hover:scale-105 cursor-pointer z-10 whitespace-nowrap"
-              >
+              <Button to="/contact" className="absolute -bottom-5 left-1/2 -translate-x-1/2 z-10 whitespace-nowrap">
                 <span>EXPLORE</span>
                 <svg
                   className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white"
@@ -282,8 +280,8 @@ export const ServiceCardsGrid: React.FC = () => {
                     d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
                   />
                 </svg>
-              </Link>
-            </div>
+              </Button>
+            </Card>
           ))}
         </div>
 

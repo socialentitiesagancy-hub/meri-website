@@ -56,14 +56,14 @@ export const Logo: React.FC<LogoProps> = ({
       ? 'text-[24px] sm:text-[32px]'
       : 'text-[19px] sm:text-[24px]';
 
-  const textColorClass = variant === 'light' ? 'text-white' : 'text-[#0F1A34]';
+  const textColorClass = variant === 'light' ? 'text-white' : 'text-[#576240]';
 
   return (
     <div className={`flex items-center gap-2 sm:gap-2.5 select-none ${className}`}>
       <LogoIcon className={`${iconSizeClass} ${textColorClass} shrink-0`} />
       {!iconOnly && (
         <span
-          className={`font-extrabold ${textSizeClass} tracking-tight ${textColorClass} font-sans whitespace-nowrap`}
+          className={`se-logo-wordmark ${textSizeClass} ${textColorClass} whitespace-nowrap`}
         >
           Social Entities
         </span>

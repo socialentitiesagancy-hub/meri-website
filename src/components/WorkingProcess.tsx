@@ -4,6 +4,7 @@ import strategyImg from '../assets/images/hero_marketing_woman_1785151053923.jpg
 import calendarImg from '../assets/images/service_05_content_1785159289967.jpg';
 import implementationImg from '../assets/images/service_04_performance_1785159268960.jpg';
 import reportingImg from '../assets/images/service_02_digital_mktg_1785159228386.jpg';
+import { Highlight, SectionTitle } from './public/DesignSystem';
 
 interface ProcessStep {
   id: string;
@@ -52,13 +53,14 @@ export const WorkingProcess: React.FC = () => {
   ];
 
   return (
-    <section id="working-process" className="w-full bg-white py-10 sm:py-20 font-canva select-none">
+    <section id="working-process" className="w-full bg-[#F5F5EF] py-10 sm:py-20 font-canva select-none">
       <div className="w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10">
         
         {/* Title */}
-        <h2 className="text-[28px] sm:text-[46px] lg:text-[52px] font-extrabold text-[#5B6A50] text-center mb-6 sm:mb-12 tracking-tight">
-          Working Process
-        </h2>
+        <SectionTitle
+          title={<>Our <Highlight>working process</Highlight></>}
+          className="mb-6 sm:mb-12"
+        />
 
         {/* Top Divider Line */}
         <div className="w-full h-[1.5px] bg-stone-300/80 mb-10 sm:mb-14" />

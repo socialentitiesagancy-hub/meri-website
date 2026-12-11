@@ -9,6 +9,7 @@ import service04Img from '../assets/images/service_04_performance_1785159268960.
 import service05Img from '../assets/images/service_05_content_1785159289967.jpg';
 import service06Img from '../assets/images/service_06_graphics_1785159307784.jpg';
 import service07Img from '../assets/images/service_07_itsolutions_1785159325828.jpg';
+import { Chip, Highlight, SectionTitle } from './public/DesignSystem';
 
 interface ServiceItem {
   id: string;
@@ -102,8 +103,13 @@ export const Services: React.FC = () => {
   };
 
   return (
-    <section className="w-full bg-[#526046] text-white py-12 sm:py-20 lg:py-24 font-canva border-t border-b border-[#47543d] select-none">
+    <section className="w-full bg-[#576240] text-white py-12 sm:py-20 lg:py-24 font-canva border-t border-b border-[#3A4830] select-none">
       <div className="w-full max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-12">
+        <SectionTitle
+          title={<>What we <Highlight>do best</Highlight></>}
+          subtitle="Pick one service or let us run the full stack as one connected plan."
+          className="se-section-title--inverse mb-10"
+        />
         {/* Services List Container */}
         <div className="flex flex-col border-t border-white/25">
           {servicesData.map((service) => {
@@ -122,7 +128,7 @@ export const Services: React.FC = () => {
                 >
                   {/* Left: Number + Title */}
                   <div className="flex items-center gap-2.5 sm:gap-5">
-                    <span className="text-[#88A6C3] font-semibold text-[15px] sm:text-[22px] tracking-tight shrink-0">
+                    <span className="text-[#D1BF97] font-semibold text-[15px] sm:text-[22px] tracking-tight shrink-0">
                       {service.num}
                     </span>
                     <h3 className="text-white font-bold text-fluid-p tracking-tight group-hover:text-stone-200 transition-colors">
@@ -134,12 +140,7 @@ export const Services: React.FC = () => {
                   <div className="flex items-center justify-between md:justify-end gap-2.5 sm:gap-4 flex-wrap mt-2 md:mt-0">
                     <div className="flex items-center gap-1 sm:gap-2 flex-wrap">
                       {service.tags.map((tag, idx) => (
-                        <span
-                          key={idx}
-                          className="border border-white/60 rounded-full px-2 sm:px-3 py-0.5 text-[10px] sm:text-[13px] md:text-[15px] font-medium text-white/90 bg-white/5 backdrop-blur-xs whitespace-nowrap"
-                        >
-                          {tag}
-                        </span>
+                        <Chip key={idx} className="se-chip--dark whitespace-nowrap">{tag}</Chip>
                       ))}
                     </div>
 
@@ -167,7 +168,7 @@ export const Services: React.FC = () => {
                       <div className="pb-6 sm:pb-8 pt-1 sm:pt-4 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-10 items-center">
                         {/* Image Column - Olive background matching section */}
                         <div className="md:col-span-5 flex justify-center md:justify-start">
-                          <div className="relative rounded-xl sm:rounded-2xl overflow-hidden bg-[#45523a] p-0 max-w-[320px] sm:max-w-[400px] md:max-w-none shadow-md w-full aspect-[4/3]">
+                          <div className="relative rounded-xl sm:rounded-2xl overflow-hidden bg-[#3A4830] p-0 max-w-[320px] sm:max-w-[400px] md:max-w-none shadow-md w-full aspect-[4/3]">
                             <img
                               src={service.image}
                               alt={service.title}

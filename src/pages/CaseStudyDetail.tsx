@@ -16,8 +16,11 @@ import { getCaseStudyBySlug, getStoredCaseStudies } from '../services/caseStudyS
 import { Seo, clipDescription, fitTitle } from '../components/Seo';
 import { getInitialData } from '../services/initialData';
 import { NotFound } from './NotFound';
+import { Button, PageHero } from '../components/public/DesignSystem';
 
-export const CaseStudyDetail: React.FC = () => {
+import { CaseStudyDetailView } from '../components/caseStudies/CaseStudyDetailView';
+
+export const LegacyCaseStudyDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const [initialStudies] = useState<CaseStudy[]>(() => getInitialData().caseStudies ?? []);
@@ -66,54 +69,20 @@ export const CaseStudyDetail: React.FC = () => {
         description={clipDescription(study.summary)}
         canonical={`/case-studies/${study.slug}`}
       />
-      {/* Top Breadcrumb Bar */}
-      <div className="border-b border-stone-200 bg-stone-50/70 py-4 px-4 sm:px-6 lg:px-12">
-        <div className="max-w-[1200px] mx-auto flex items-center justify-between">
-          <Link
-            to="/case-studies"
-            className="inline-flex items-center gap-2 text-xs font-bold text-stone-600 hover:text-[#5B6A50] transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>All Case Studies</span>
-          </Link>
-
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={handleShare}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-600 hover:text-[#5B6A50] bg-white border border-stone-200 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
-            >
-              {copied ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5" />}
-              <span>{copied ? 'Link Copied!' : 'Share'}</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
       <article className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-12 pt-8 sm:pt-12">
-        {/* Header Badges */}
-        <div className="flex items-center gap-2.5 flex-wrap mb-4">
-          <span className="bg-[#5B6A50]/10 text-[#5B6A50] font-black text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider">
-            {study.category}
-          </span>
-          <span className="text-xs font-semibold text-stone-500 bg-stone-100 px-3 py-1 rounded-full">
-            {study.industry}
-          </span>
-          <span className="text-xs text-stone-400 flex items-center gap-1">
-            <Calendar className="w-3.5 h-3.5" />
-            {study.publishedDate}
-          </span>
-        </div>
-
-        {/* Title */}
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0F1A34] tracking-tight leading-[1.15] mb-6">
-          {study.title}
-        </h1>
-
-        {/* Summary */}
-        <p className="text-base sm:text-xl text-stone-600 leading-relaxed mb-10 max-w-4xl font-normal">
-          {study.summary}
-        </p>
+        <PageHero
+          breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Case Studies', to: '/case-studies' }, { label: study.title }]}
+          eyebrow={`${study.category} · ${study.industry} · ${study.publishedDate}`}
+          title={study.title}
+          intro={study.summary}
+          actions={
+            <Button onClick={handleShare} variant="ghost">
+              {copied ? <CheckCircle2 className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
+              {copied ? 'Link copied' : 'Share case study'}
+            </Button>
+          }
+          className="mb-12"
+        />
 
         {/* Metrics Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-6 sm:p-8 bg-[#0F1A34] text-white rounded-3xl mb-12 shadow-lg">
@@ -211,3 +180,5 @@ export const CaseStudyDetail: React.FC = () => {
     </main>
   );
 };
+
+export const CaseStudyDetail: React.FC = () => <CaseStudyDetailView />;
