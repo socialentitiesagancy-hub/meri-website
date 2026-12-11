@@ -6,6 +6,8 @@ import {
   BRAND_LOGO,
   BRAND_NAME,
   BRAND_PHONE_DISPLAY,
+  BRAND_PHONE_TEL,
+  FOUNDER_ID,
   ORG_ID,
   SITE_URL,
   SOCIAL_PROFILES,
@@ -24,7 +26,18 @@ const organization = {
   email: BRAND_EMAIL,
   telephone: BRAND_PHONE_DISPLAY,
   address: postalAddress,
-  areaServed: AREAS_SERVED.map((name) => ({ '@type': 'Country', name })),
+  founder: { '@id': FOUNDER_ID },
+  knowsAbout: ['Search Engine Optimization', 'Answer Engine Optimization', 'Generative Engine Optimization', 'Performance Marketing', 'Digital Marketing', 'Content Creation', 'Graphic Design', 'Influencer Marketing', 'E-commerce', 'Web Development'],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    telephone: BRAND_PHONE_TEL,
+    email: BRAND_EMAIL,
+    availableLanguage: ['English', 'Urdu'],
+  },
+  areaServed: AREAS_SERVED.map((name) => name === 'Europe'
+    ? { '@type': 'Place', name }
+    : { '@type': 'Country', name }),
   sameAs: SOCIAL_PROFILES,
 };
 

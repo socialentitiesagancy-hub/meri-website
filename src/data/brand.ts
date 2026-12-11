@@ -1,6 +1,7 @@
 // Only facts already shown on the site (Footer, Contact page). Don't add anything that isn't published there.
 export const SITE_URL = 'https://socialentities.com/';
 export const ORG_ID = `${SITE_URL}#organization`;
+export const FOUNDER_ID = `${SITE_URL}about#founder`;
 export const BRAND_NAME = 'Social Entities Agency';
 export const BRAND_ALTERNATE_NAMES = ['Social Entities', 'socialentities.com'];
 export const BRAND_LOGO = `${SITE_URL}logo.png`;
@@ -25,7 +26,7 @@ export const SOCIAL_PROFILES = [
   'https://www.linkedin.com/company/social-entities',
 ];
 
-export const AREAS_SERVED = ['Pakistan', 'United States', 'United Kingdom'];
+export const AREAS_SERVED = ['Pakistan', 'United Arab Emirates', 'United Kingdom', 'United States', 'Australia', 'Europe'];
 
 export const postalAddress = { '@type': 'PostalAddress', ...OFFICE_ADDRESS };
 

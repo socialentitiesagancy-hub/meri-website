@@ -5,16 +5,18 @@ import ourStoryTeamImg from '../assets/images/our_story_team_covered_heads_17852
 import newspaperImg from '../assets/images/hero_full_props_newspaper_1785151982901.jpg';
 import founderImg from '../assets/images/founder.jpg';
 import worldMapImg from '../assets/images/world_map_clean.jpg';
-import { BRAND_LOGO, BRAND_WHATSAPP_URL, ORG_ID, toJsonLd } from '../data/brand';
+import { BRAND_WHATSAPP_URL, FOUNDER_ID, ORG_ID, SITE_URL, toJsonLd } from '../data/brand';
 import { AnimatedCounter } from './AnimatedCounter';
 import { Highlight, PageHero, SectionTitle } from './public/DesignSystem';
 
 const founderJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': FOUNDER_ID,
   name: 'Makhdoom Ahmad',
+  url: 'https://socialentities.com/about',
   jobTitle: 'Founder, Marketing Strategist & Performance Marketing Expert',
-  image: 'https://socialentities.com/assets/founder.jpg',
+  image: new URL(founderImg, SITE_URL).href,
   sameAs: ['https://www.linkedin.com/in/makhdoomahmad'],
   worksFor: { '@id': ORG_ID },
 };
