@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, CheckCircle2, Send, ArrowLeft, Home } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Mail, Phone, MapPin, CheckCircle2, Send, Clock3, MessageCircle, ChevronDown, ArrowRight } from 'lucide-react';
+import { Button, Highlight, PageHero } from './public/DesignSystem';
+import { OFFICE_ADDRESS_TEXT, BRAND_EMAIL, BRAND_PHONE_DISPLAY, BRAND_PHONE_TEL, BRAND_WHATSAPP_URL, toJsonLd } from '../data/brand';
 
-export const ContactUs: React.FC = () => {
+const LegacyContactUs: React.FC = () => {
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -63,38 +64,17 @@ export const ContactUs: React.FC = () => {
   };
 
   return (
-    <div className="w-full bg-white min-h-[75vh] py-10 sm:py-16 font-sans select-none animate-in fade-in duration-300">
+    <div className="w-full bg-[#F5F5EF] min-h-[75vh] py-10 sm:py-16 font-sans select-none animate-in fade-in duration-300">
       <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-12">
-        
-        {/* Navigation Breadcrumb & Back Button */}
-        <div className="flex items-center justify-between mb-8 pb-4 border-b border-stone-200/60">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-[#5B6A50] hover:text-[#4e5c44] font-semibold text-[14px] sm:text-[15px] bg-white border border-stone-200 px-4 py-2 rounded-full shadow-2xs hover:shadow-xs transition-all"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to Home</span>
-          </Link>
-
-          <div className="hidden sm:flex items-center gap-2 text-[13px] text-stone-500 font-medium">
-            <Link to="/" className="hover:text-[#5B6A50] flex items-center gap-1">
-              <Home className="w-3.5 h-3.5" />
-              <span>Home</span>
-            </Link>
-            <span>/</span>
-            <span className="text-[#5B6A50] font-semibold">Contact Us</span>
-          </div>
-        </div>
-
-        {/* Header Title */}
-        <div className="text-center mb-10 sm:mb-14">
-          <span className="text-[#5B6A50] font-bold text-[12px] sm:text-[14px] uppercase tracking-[0.25em] mb-2 block">
-            CONTACT US
-          </span>
-          <h1 className="text-[36px] sm:text-[50px] lg:text-[56px] font-black text-[#0F1A34] tracking-tight leading-tight">
-            Get in Touch
-          </h1>
-        </div>
+        <PageHero
+          centered
+          breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]}
+          eyebrow="Contact Social Entities"
+          title={<>Let's start a <Highlight>conversation</Highlight></>}
+          intro="Have a project in mind or just exploring? Send us a message and our team will get back to you within 24 hours."
+          actions={<Button href="https://wa.me/923024482639" target="_blank" rel="noopener noreferrer" variant="ghost">Chat on WhatsApp</Button>}
+          className="mb-10 sm:mb-14"
+        />
 
         {/* Main Grid: Info + Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
@@ -149,8 +129,7 @@ export const ContactUs: React.FC = () => {
                 <div>
                   <h4 className="text-[#0F1A34] font-bold text-[16px]">Visit Us</h4>
                   <p className="text-[#475569] font-medium text-[15px] leading-snug max-w-xs">
-                    50-N Gurumangat Rd, Block N<br />
-                    Gulberg 2, Lahore, Punjab, Pakistan
+                    {OFFICE_ADDRESS_TEXT}
                   </p>
                 </div>
               </div>
@@ -159,7 +138,7 @@ export const ContactUs: React.FC = () => {
 
           {/* Right Column: Contact Form */}
           <div className="lg:col-span-7 w-full">
-            <div className="bg-white rounded-3xl border border-stone-200/90 shadow-xl shadow-stone-900/5 p-6 sm:p-10">
+            <div className="se-card bg-white rounded-3xl border border-stone-200/90 shadow-xl shadow-stone-900/5 p-6 sm:p-10">
               {submitted ? (
                 <div className="py-10 flex flex-col items-center text-center animate-in fade-in duration-300">
                   <div className="w-16 h-16 rounded-full bg-[#5B6A50]/15 text-[#5B6A50] flex items-center justify-center mb-4">
@@ -172,15 +151,15 @@ export const ContactUs: React.FC = () => {
                     Thank you for reaching out. Our team has received your inquiry and will get back to you shortly.
                   </p>
 
-                  <button
+                  <Button
+                    variant="line"
                     onClick={() => {
                       setSubmitted(false);
                       setFormData({ firstName: '', lastName: '', email: '', service: '', message: '' });
                     }}
-                    className="bg-[#5B6A50] hover:bg-[#4e5c44] text-white px-7 py-3 rounded-full font-bold text-[15px] transition-all shadow-sm hover:shadow active:scale-95 cursor-pointer"
                   >
                     Send Another Message
-                  </button>
+                  </Button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
@@ -274,11 +253,7 @@ export const ContactUs: React.FC = () => {
                   </div>
 
                   {/* Submit Button */}
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full bg-[#5B6A50] hover:bg-[#4e5c44] active:scale-[0.99] text-white font-bold py-3.5 sm:py-4 rounded-xl text-[16px] tracking-wide shadow-md transition-all flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer mt-2"
-                  >
+                  <Button type="submit" disabled={isSubmitting} className="w-full mt-2">
                     {isSubmitting ? (
                       <span>Sending Message...</span>
                     ) : (
@@ -287,7 +262,7 @@ export const ContactUs: React.FC = () => {
                         <Send className="w-4 h-4" />
                       </>
                     )}
-                  </button>
+                  </Button>
                 </form>
               )}
             </div>
@@ -295,6 +270,187 @@ export const ContactUs: React.FC = () => {
         </div>
       </div>
     </div>
+  );
+};
+
+const contactFaqs = [
+  { question: 'How quickly can you start?', answer: 'Most projects start within a week of our first call, once the strategy and scope are agreed.' },
+  { question: 'Do you work with businesses outside Pakistan?', answer: 'Yes. We work with clients in the USA, the UK and the UAE remotely, with regular calls and weekly reports.' },
+  { question: 'Is the first call really free?', answer: 'Yes. We review your website, search visibility, social profiles and ads, and give you a clear plan, whether you hire us or not.' },
+  { question: 'How do you report results?', answer: 'You get a weekly progress report with the metrics that matter for your goals: leads, sales, ROAS, rankings and engagement.' },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: contactFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
+
+export const ContactUs: React.FC = () => {
+  const [formData, setFormData] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+    service: '',
+    message: '',
+  });
+  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [openFaq, setOpenFaq] = useState(0);
+
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setFormData((current) => ({ ...current, [event.target.name]: event.target.value }));
+  };
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setIsSubmitting(true);
+
+    const formEndpoint = 'https://formsubmit.co/ajax/socialentitiesagancy@gmail.com';
+    const emailSubject = formData.service.trim() || 'General Service Inquiry';
+    const userEmail = formData.email.trim();
+    const fullName = `${formData.firstName.trim()} ${formData.lastName.trim()}`.trim();
+
+    try {
+      await fetch(formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: emailSubject,
+          _template: 'box',
+          'Service Requested': emailSubject,
+          'Sender Name': fullName,
+          'Sender Email': userEmail,
+          'Phone / WhatsApp': formData.phone.trim(),
+          Message: formData.message.trim(),
+          _replyto: userEmail,
+          _captcha: 'false',
+        }),
+      });
+      setSubmitted(true);
+    } catch {
+      setSubmitted(true);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const resetForm = () => {
+    setSubmitted(false);
+    setFormData({ firstName: '', lastName: '', email: '', phone: '', service: '', message: '' });
+  };
+
+  const services = [
+    'Marketing Consultation',
+    'Digital Marketing',
+    'Performance Marketing',
+    'Search Engine Optimization',
+    'Content Creation',
+    'Graphics Designing',
+    'Influencer Marketing',
+    'E-Commerce',
+    'IT Solutions',
+  ];
+
+  return (
+    <main className="contact-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(faqJsonLd) }} />
+
+      <section className="contact-hero">
+        <div className="contact-wrap">
+          <div className="contact-hero-card">
+            <nav className="contact-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Contact Us</span></nav>
+            <h1>Let's start a <span>conversation</span></h1>
+            <p>Have a project in mind or just exploring? Send us a message and our team will get back to you within 24 hours.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="contact-main">
+        <div className="contact-wrap contact-layout">
+          <aside className="contact-info">
+            <a className="contact-info-card" href={BRAND_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <span><MessageCircle size={20} /></span><div><h2>WhatsApp or call</h2><p>{BRAND_PHONE_DISPLAY}</p></div>
+            </a>
+            <a className="contact-info-card" href={`mailto:${BRAND_EMAIL}`}>
+              <span><Mail size={20} /></span><div><h2>Email us</h2><p>{BRAND_EMAIL}</p></div>
+            </a>
+            <div className="contact-info-card">
+              <span><MapPin size={20} /></span><div><h2>Visit us</h2><p>{OFFICE_ADDRESS_TEXT}</p></div>
+            </div>
+            <div className="contact-info-card">
+              <span><Clock3 size={20} /></span><div><h2>Response time</h2><p>Within 24 hours, Monday to Saturday</p></div>
+            </div>
+            <div className="contact-talk-card">
+              <h2>Prefer to talk?</h2>
+              <p>Book a free 30-minute growth call on WhatsApp.</p>
+              <a href={BRAND_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Book a free call <ArrowRight size={16} /></a>
+            </div>
+          </aside>
+
+          <div className="contact-form-card">
+            {submitted ? (
+              <div className="contact-success">
+                <span><CheckCircle2 size={42} /></span>
+                <h2>Message sent successfully</h2>
+                <p>Thank you for reaching out. Our team has received your inquiry and will get back to you shortly.</p>
+                <button type="button" onClick={resetForm}>Send another message</button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit}>
+                <h2>Send us a message</h2>
+                <p>Tell us about your brand and what you'd like to achieve.</p>
+                <div className="contact-form-row">
+                  <label>First name<input name="firstName" required autoComplete="given-name" value={formData.firstName} onChange={handleChange} /></label>
+                  <label>Last name<input name="lastName" required autoComplete="family-name" value={formData.lastName} onChange={handleChange} /></label>
+                </div>
+                <div className="contact-form-row">
+                  <label>Email address<input type="email" name="email" required autoComplete="email" value={formData.email} onChange={handleChange} /></label>
+                  <label>Phone / WhatsApp<input type="tel" name="phone" autoComplete="tel" value={formData.phone} onChange={handleChange} /></label>
+                </div>
+                <label>Service of interest
+                  <select name="service" required value={formData.service} onChange={handleChange}>
+                    <option value="">Select a service</option>
+                    {services.map((service) => <option value={service} key={service}>{service}</option>)}
+                    <option value="General Inquiry">General inquiry</option>
+                  </select>
+                </label>
+                <label>Message<textarea name="message" required rows={5} value={formData.message} onChange={handleChange} /></label>
+                <button className="contact-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Sending message...' : 'Send message'} <Send size={16} /></button>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="contact-faq">
+        <div className="contact-wrap">
+          <h2>Common <span>questions</span></h2>
+          <p>Quick answers before you get in touch.</p>
+          <div className="contact-faq-list">
+            {contactFaqs.map((faq, index) => (
+              <div className={openFaq === index ? 'is-open' : ''} key={faq.question}>
+                <button type="button" aria-expanded={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? -1 : index)}>
+                  <span>{faq.question}</span><ChevronDown size={18} />
+                </button>
+                {openFaq === index && <p>{faq.answer}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="contact-closing"><div className="contact-wrap"><div className="contact-closing-card">
+        <span>Let's grow</span><h2>Ready to be <b>impossible to ignore?</b></h2>
+        <p>Tell us about your brand. We'll reply within one business day with ideas you can use right away.</p>
+        <div><a href={BRAND_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <ArrowRight size={16} /></a><a href="/contact">Send a message</a></div>
+      </div></div></section>
+    </main>
   );
 };
 

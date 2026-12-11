@@ -1,8 +1,20 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Seo, clipDescription } from '../components/Seo';
 import { NotFound } from './NotFound';
-import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles, Layers, ShieldCheck, Zap, HelpCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown } from 'lucide-react';
+import { BrandJsonLd } from '../components/BrandJsonLd';
+import { BRAND_WHATSAPP_URL } from '../data/brand';
+
+import consultationImage from '../assets/images/service_01_consultation_1785159208376.jpg';
+import digitalImage from '../assets/images/service_02_digital_mktg_1785159228386.jpg';
+import seoImage from '../assets/images/service_03_seo_1785159248452.jpg';
+import performanceImage from '../assets/images/service_04_performance_1785159268960.jpg';
+import contentImage from '../assets/images/service_05_content_1785159289967.jpg';
+import graphicsImage from '../assets/images/service_06_graphics_1785159307784.jpg';
+import newspaperImage from '../assets/images/hero_full_props_newspaper_1785151982901.jpg';
+import ecommerceImage from '../assets/images/achievements_growth_arrow_white_bg_1785158881892.jpg';
+import itImage from '../assets/images/service_07_itsolutions_1785159325828.jpg';
 
 interface ServiceDetailData {
   title: string;
@@ -16,7 +28,19 @@ interface ServiceDetailData {
   faqs: { q: string; a: string }[];
 }
 
-export const serviceDirectory: Record<string, ServiceDetailData> = {
+export const serviceImages: Record<string, string> = {
+  'marketing-consultation': consultationImage,
+  'digital-marketing': digitalImage,
+  'search-engine-optimization': seoImage,
+  'performance-marketing': performanceImage,
+  'content-creation': contentImage,
+  'graphic-designing': graphicsImage,
+  'influencer-marketing': newspaperImage,
+  'e-commerce': ecommerceImage,
+  'it-solutions': itImage,
+};
+
+export let serviceDirectory: Record<string, ServiceDetailData> = {
   'marketing-consultation': {
     title: 'Marketing Consultation',
     tagline: 'Strategic vision and actionable roadmaps to unlock sustainable brand growth.',
@@ -241,7 +265,24 @@ export const serviceDirectory: Record<string, ServiceDetailData> = {
   },
 };
 
-export const ServiceDetail: React.FC = () => {
+const serviceDirectoryOrder = [
+  'marketing-consultation',
+  'digital-marketing',
+  'performance-marketing',
+  'search-engine-optimization',
+  'content-creation',
+  'graphic-designing',
+  'influencer-marketing',
+  'e-commerce',
+  'it-solutions',
+];
+serviceDirectory = Object.fromEntries(
+  serviceDirectoryOrder
+    .filter((slug) => Object.hasOwn(serviceDirectory, slug))
+    .map((slug) => [slug, serviceDirectory[slug]])
+);
+
+const LegacyServiceDetail: React.FC = () => {
   const { serviceId } = useParams<{ serviceId: string }>();
 
   const service =
@@ -255,61 +296,19 @@ export const ServiceDetail: React.FC = () => {
         description={clipDescription(service.description)}
       />
 
-      {/* Top Breadcrumb Navigation */}
-      <div className="flex items-center justify-between mb-8 pb-4 border-b border-stone-200/70">
-        <Link
-          to="/services"
-          className="inline-flex items-center gap-2 text-[#5B6A50] hover:text-[#4a5840] font-bold text-[14px] sm:text-[15px] bg-stone-50 border border-stone-200 px-4 py-2 rounded-full transition-all shadow-2xs hover:shadow-xs"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to All Services</span>
-        </Link>
-        <span className="text-xs sm:text-sm font-semibold text-stone-500 uppercase tracking-wider">
-          Social Entities • Service Hub
-        </span>
-      </div>
-
-      {/* Hero Header */}
-      <div className="max-w-4xl mb-12 sm:mb-16">
-        <div className="flex items-center gap-2 flex-wrap mb-4">
-          {service.tags.map((tag, idx) => (
-            <span
-              key={idx}
-              className="bg-[#5B6A50]/10 text-[#5B6A50] font-bold text-[12px] sm:text-[13px] px-3.5 py-1 rounded-full uppercase tracking-wider"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0F1A34] tracking-tight leading-[1.1] mb-6">
-          {service.title}
-        </h1>
-        <p className="text-lg sm:text-xl font-semibold text-[#5B6A50] mb-4 leading-snug">
-          {service.tagline}
-        </p>
-        <p className="text-base sm:text-lg text-stone-600 leading-relaxed max-w-3xl mb-8">
-          {service.description}
-        </p>
-
-        {/* Primary CTA Button */}
-        <div className="flex items-center gap-4 flex-wrap">
-          <Link
-            to="/contact"
-            className="bg-[#5B6A50] hover:bg-[#4e5c44] text-white px-8 py-3.5 sm:py-4 rounded-full font-bold text-[15px] sm:text-[16px] inline-flex items-center gap-3 transition-all shadow-sm group cursor-pointer hover:scale-102 active:scale-98"
-          >
-            <span>Book Consultation for this Service</span>
-            <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-          </Link>
-          <a
-            href="https://wa.me/923024482639"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border border-[#5B6A50] text-[#5B6A50] hover:bg-[#5B6A50] hover:text-white px-6 py-3.5 rounded-full font-bold text-[15px] transition-all shadow-2xs"
-          >
-            Chat on WhatsApp
-          </a>
-        </div>
-      </div>
+      <PageHero
+        breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Services', to: '/services' }, { label: service.title }]}
+        eyebrow={service.tags.join(' · ')}
+        title={<>Services for <Highlight>{service.title}</Highlight></>}
+        intro={<>{service.tagline}<br /><br />{service.description}</>}
+        actions={
+          <>
+            <Button to="/contact">Book consultation</Button>
+            <Button href="https://wa.me/923024482639" target="_blank" rel="noopener noreferrer" variant="ghost">Chat on WhatsApp</Button>
+          </>
+        }
+        className="mb-12 sm:mb-16"
+      />
 
       {/* Key Deliverables Grid */}
       <section className="mb-16 sm:mb-24">
@@ -420,6 +419,126 @@ export const ServiceDetail: React.FC = () => {
         </Link>
       </div>
 
+    </main>
+  );
+};
+
+export const ServiceDetail: React.FC = () => {
+  const { serviceId } = useParams<{ serviceId: string }>();
+  const service = serviceId && Object.hasOwn(serviceDirectory, serviceId) ? serviceDirectory[serviceId] : undefined;
+  const [openFaq, setOpenFaq] = useState(0);
+
+  if (!service) return <NotFound />;
+
+  const serviceKeys = Object.keys(serviceDirectory);
+  const currentIndex = serviceKeys.indexOf(serviceId ?? '');
+  const relatedKeys = [
+    serviceKeys[(currentIndex - 1 + serviceKeys.length) % serviceKeys.length],
+    serviceKeys[(currentIndex + 1) % serviceKeys.length],
+    serviceKeys[(currentIndex + 2) % serviceKeys.length],
+  ];
+
+  return (
+    <main className="detail-page">
+      <Seo
+        title={`${service.seoName ?? service.title} Services | Social Entities`}
+        description={clipDescription(service.description)}
+        canonical={`/services/${serviceId}`}
+      />
+      <BrandJsonLd />
+
+      <section className="detail-hero-section">
+        <div className="services-wrap">
+          <div className="detail-hero-card">
+            <div className="detail-hero-copy">
+              <Link className="detail-back" to="/services"><ArrowLeft size={16} /> All services</Link>
+              <nav className="services-breadcrumbs" aria-label="Breadcrumb">
+                <Link to="/">Home</Link><span>/</span><Link to="/services">Services</Link><span>/</span><span>{service.seoName ?? service.title}</span>
+              </nav>
+              <h1>{service.seoName ?? service.title}</h1>
+              <p className="detail-tagline">{service.tagline}</p>
+              <div className="detail-tags">{service.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+              <div className="services-hero-actions">
+                <a className="services-button services-button--gold" href={BRAND_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Book a free call <ArrowRight size={16} /></a>
+                <Link className="services-button services-button--ghost" to="/contact">Get a proposal</Link>
+              </div>
+            </div>
+            <div className="detail-hero-image">
+              <div className="services-polaroid"><img src={serviceImages[serviceId ?? '']} alt={service.seoName ?? service.title} /></div>
+              <span>Service {String(currentIndex + 1).padStart(2, '0')}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="detail-description"><div className="services-wrap"><p>{service.description}</p></div></section>
+
+      <section className="detail-section">
+        <div className="services-wrap">
+          <h2 className="services-section-title">What you <span>get</span></h2>
+          <p className="services-section-subtitle">Deliverables included in this service.</p>
+          <div className="detail-deliverables">
+            {service.deliverables.map((item) => (
+              <article key={item.title}><span><CheckCircle2 size={20} /></span><div><h3>{item.title}</h3><p>{item.desc}</p></div></article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="detail-section">
+        <div className="services-wrap">
+          <h2 className="services-section-title">How we <span>deliver</span></h2>
+          <p className="services-section-subtitle">Our step-by-step process for {service.seoName ?? service.title}.</p>
+          <div className="detail-process-grid">
+            {service.process.map((step) => (
+              <article key={step.step}><b>{step.step}</b><h3>{step.title}</h3><p>{step.desc}</p></article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="detail-section">
+        <div className="services-wrap detail-split">
+          <article className="detail-toolkit"><span>Toolkit</span><h3>Tools we use</h3><div>{service.technologies.map((tech) => <b key={tech}>{tech}</b>)}</div></article>
+          <article className="detail-faq">
+            <h3>Frequently asked <span>questions</span></h3>
+            {service.faqs.map((faq, index) => (
+              <div className={openFaq === index ? 'is-open' : ''} key={faq.q}>
+                <button type="button" aria-expanded={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? -1 : index)}>
+                  <span>{faq.q}</span><ChevronDown size={18} />
+                </button>
+                {openFaq === index && <p>{faq.a}</p>}
+              </div>
+            ))}
+          </article>
+        </div>
+      </section>
+
+      <section className="detail-section">
+        <div className="services-wrap">
+          <h2 className="services-section-title">Explore more <span>services</span></h2>
+          <p className="services-section-subtitle">Services that pair well with {service.seoName ?? service.title}.</p>
+          <div className="services-card-grid detail-related-grid">
+            {relatedKeys.map((slug) => {
+              const related = serviceDirectory[slug];
+              return (
+                <Link className="services-card" to={`/services/${slug}`} key={slug}>
+                  <div className="services-card-image"><img src={serviceImages[slug]} alt={related.title} loading="lazy" /></div>
+                  <div className="services-card-body"><h3>{related.seoName ?? related.title}</h3><p>{related.tagline}</p><span className="services-card-more">Learn more <ArrowRight size={14} /></span></div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="services-closing-section">
+        <div className="services-wrap"><div className="services-closing">
+          <span>Let's grow</span><h2>Ready to be <b>impossible to ignore?</b></h2>
+          <p>Tell us about your brand. We'll reply within one business day with ideas you can use right away.</p>
+          <div className="services-hero-actions"><a className="services-button services-button--gold" href={BRAND_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <ArrowRight size={16} /></a><Link className="services-button services-button--ghost" to="/contact">Send a message</Link></div>
+        </div></div>
+      </section>
     </main>
   );
 };

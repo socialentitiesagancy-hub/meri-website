@@ -5,8 +5,11 @@ import { CaseStudy } from '../types/caseStudy';
 import { getStoredCaseStudies } from '../services/caseStudyStorage';
 import { Seo } from '../components/Seo';
 import { getInitialData } from '../services/initialData';
+import { Button, Highlight, PageHero } from '../components/public/DesignSystem';
 
-export const CaseStudies: React.FC = () => {
+import { CaseStudiesDirectory } from '../components/caseStudies/CaseStudiesDirectory';
+
+export const LegacyCaseStudies: React.FC = () => {
   const [caseStudies, setCaseStudies] = useState<CaseStudy[]>(
     () => (getInitialData().caseStudies ?? []).filter((c) => c.isPublished)
   );
@@ -38,28 +41,15 @@ export const CaseStudies: React.FC = () => {
         title="Case Studies & Client Results | Social Entities"
         description="See how Social Entities accelerates revenue, scales media buying and engineers custom software for high-growth brands. Browse our client case studies."
       />
-      {/* Hero Header */}
-      <div className="max-w-3xl mb-12 sm:mb-16">
-        <div className="inline-flex items-center gap-2 bg-[#5B6A50]/10 text-[#5B6A50] font-bold px-4 py-1.5 rounded-full text-xs sm:text-sm uppercase tracking-wider mb-4">
-          <Sparkles className="w-4 h-4" />
-          <span>Proven Client Results</span>
-        </div>
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0F1A34] tracking-tight leading-[1.1] mb-6">
-          Case Studies & Growth Stories
-        </h1>
-        <p className="text-base sm:text-lg text-stone-600 leading-relaxed mb-4">
-          Discover how Social Entities accelerates revenue, scales media buying, and engineers custom software for high-growth enterprises worldwide.
-        </p>
-        <div>
-          <Link
-            to="/admin-se-portal"
-            className="inline-flex items-center gap-1.5 text-xs text-stone-500 hover:text-[#5B6A50] font-semibold bg-stone-100 hover:bg-stone-200/80 px-3.5 py-1.5 rounded-full transition-colors"
-          >
-            <Lock className="w-3 h-3 text-[#5B6A50]" />
-            <span>Manage & Add Case Studies (Admin)</span>
-          </Link>
-        </div>
-      </div>
+      <PageHero
+        centered
+        breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Case Studies' }]}
+        eyebrow="Proven client results"
+        title={<>Case studies and <Highlight>growth stories</Highlight></>}
+        intro="Explore published client stories and results from Social Entities."
+
+        className="mb-12 sm:mb-16"
+      />
 
       {/* Category Filter Pills */}
       <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto pb-4 mb-10 no-scrollbar">
@@ -83,12 +73,7 @@ export const CaseStudies: React.FC = () => {
       {filteredStudies.length === 0 ? (
         <div className="text-center py-20 bg-stone-50 rounded-3xl border border-stone-200">
           <p className="text-stone-500 text-base font-semibold mb-3">No case studies published in this category yet.</p>
-          <Link
-            to="/admin-se-portal"
-            className="text-xs font-bold text-[#5B6A50] hover:underline"
-          >
-            Login to Admin to create one &rarr;
-          </Link>
+
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 sm:gap-10">
@@ -188,3 +173,14 @@ export const CaseStudies: React.FC = () => {
     </main>
   );
 };
+
+export const CaseStudies: React.FC = () => (
+  <>
+    <Seo
+      title="Case Studies & Client Results | Social Entities"
+      description="See how Social Entities accelerates revenue, scales media buying and engineers custom software for high-growth brands. Browse our client case studies."
+      canonical="/case-studies"
+    />
+    <CaseStudiesDirectory />
+  </>
+);

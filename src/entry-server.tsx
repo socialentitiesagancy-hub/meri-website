@@ -10,6 +10,19 @@ import { locationDirectory } from './pages/LocationDetail';
 export const serviceIds = Object.keys(serviceDirectory);
 export const locationIds = Object.keys(locationDirectory);
 
+export function getRouteStatus(url: string, data: InitialData): number {
+  if (url.startsWith('/case-studies/')) {
+    const slug = url.split('/').at(-1)?.toLowerCase();
+    const study = (data.caseStudies ?? []).find(
+      (item) => item.isPublished && item.slug.toLowerCase() === slug
+    );
+    return study ? 200 : 404;
+  }
+
+  if (url === '/__not-found') return 404;
+  return 200;
+}
+
 export function render(url: string, data: InitialData): string {
   setServerInitialData(data);
   return renderToString(

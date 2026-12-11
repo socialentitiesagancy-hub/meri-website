@@ -10,12 +10,13 @@ export const BRAND_PHONE_TEL = '+923024482639';
 export const BRAND_WHATSAPP_URL = 'https://wa.me/923024482639';
 
 export const OFFICE_ADDRESS = {
-  streetAddress: '50-N Gurumangat Rd, Block N, Gulberg 2',
+  streetAddress: 'House 346, Block H-1, Phase 2, Johar Town',
   addressLocality: 'Lahore',
   addressRegion: 'Punjab',
+  postalCode: '54770',
   addressCountry: 'PK',
 };
-export const OFFICE_ADDRESS_TEXT = '50-N Gurumangat Rd, Block N, Gulberg 2, Lahore, Punjab, Pakistan';
+export const OFFICE_ADDRESS_TEXT = 'House 346, Block H-1, Phase 2, Johar Town, Lahore 54770, Pakistan';
 
 export const SOCIAL_PROFILES = [
   'https://www.facebook.com/socialentities',

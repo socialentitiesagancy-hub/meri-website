@@ -14,8 +14,11 @@ import { BlogPost } from '../types/blog';
 import { getStoredBlogs } from '../services/blogStorage';
 import { Seo } from '../components/Seo';
 import { getInitialData } from '../services/initialData';
+import { Button, Highlight, PageHero } from '../components/public/DesignSystem';
 
-export const Blogs: React.FC = () => {
+import { BlogDirectory } from '../components/BlogDirectory';
+
+export const LegacyBlogs: React.FC = () => {
   const [blogs, setBlogs] = useState<BlogPost[]>(
     () => (getInitialData().blogs ?? []).filter((b) => b.isPublished)
   );
@@ -48,28 +51,15 @@ export const Blogs: React.FC = () => {
         description="Actionable frameworks, media buying breakdowns and algorithm updates from the Social Entities growth team. Read our latest marketing insights on LinkedIn."
         canonical="/blog"
       />
-      {/* Hero Header */}
-      <div className="max-w-3xl mb-12 sm:mb-16">
-        <div className="inline-flex items-center gap-2 bg-[#536245]/10 text-[#536245] font-bold px-4 py-1.5 rounded-full text-xs sm:text-sm uppercase tracking-wider mb-4">
-          <Sparkles className="w-4 h-4 text-[#536245]" />
-          <span>Thought Leadership & Industry Insights</span>
-        </div>
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0F1A34] tracking-tight leading-[1.1] mb-6">
-          Marketing Insights & Growth Articles
-        </h1>
-        <p className="text-base sm:text-lg text-stone-600 leading-relaxed mb-4">
-          Actionable frameworks, media buying breakdowns, and algorithm updates curated by the Social Entities growth strategy team. Click any article card to read the complete discussion directly on LinkedIn.
-        </p>
-        <div>
-          <Link
-            to="/admin-se-portal"
-            className="inline-flex items-center gap-1.5 text-xs text-stone-500 hover:text-[#536245] font-semibold bg-stone-100 hover:bg-stone-200/80 px-3.5 py-1.5 rounded-full transition-colors"
-          >
-            <Lock className="w-3 h-3 text-[#536245]" />
-            <span>Manage Blogs in CRM Portal</span>
-          </Link>
-        </div>
-      </div>
+      <PageHero
+        centered
+        breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Blog' }]}
+        eyebrow="Thought leadership and industry insights"
+        title={<>Marketing insights and <Highlight>growth articles</Highlight></>}
+        intro="Browse published articles from the Social Entities team. Open an article to continue reading on LinkedIn."
+
+        className="mb-12 sm:mb-16"
+      />
 
       {/* Category Filter Pills */}
       <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto pb-4 mb-10 no-scrollbar">
@@ -99,13 +89,7 @@ export const Blogs: React.FC = () => {
           <p className="text-stone-500 text-xs sm:text-sm mb-6 max-w-md mx-auto">
             You can add new blog cards with their LinkedIn redirection links directly from your Admin CRM panel.
           </p>
-          <Link
-            to="/admin-se-portal"
-            className="inline-flex items-center gap-2 bg-[#536245] hover:bg-[#445138] text-white px-6 py-2.5 rounded-xl font-bold text-xs shadow-xs transition-all"
-          >
-            <Lock className="w-3.5 h-3.5" />
-            <span>Add Blog in CRM</span>
-          </Link>
+
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
@@ -210,4 +194,15 @@ export const Blogs: React.FC = () => {
     </main>
   );
 };
+
+export const Blogs: React.FC = () => (
+  <>
+    <Seo
+      title="Marketing Insights & Growth Articles | Social Entities"
+      description="Actionable frameworks, media buying breakdowns and algorithm updates from the Social Entities growth team. Read our latest marketing insights on LinkedIn."
+      canonical="/blog"
+    />
+    <BlogDirectory />
+  </>
+);
 

@@ -125,7 +125,7 @@ function outputFile(route) {
   return route === '/' ? path.join(distDir, 'index.html') : path.join(distDir, `${route.slice(1)}.html`);
 }
 
-const { render, serviceIds, locationIds } = await import(pathToFileURL(ssrEntry).href);
+const { render, getRouteStatus, serviceIds, locationIds } = await import(pathToFileURL(ssrEntry).href);
 const template = await fs.readFile(path.join(distDir, 'index.html'), 'utf8');
 if (!template.includes('<div id="root"></div>')) {
   throw new Error('[prerender] dist/index.html has no empty <div id="root"></div>; was it already prerendered?');
@@ -182,7 +182,12 @@ for (const route of routes) {
 
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, html);
-  console.log(`[prerender] ${url} -> ${path.relative(root, file)}`);
+
+  const routeStatus = getRouteStatus(url, data);
+  console.log(`[prerender] ${url} -> ${path.relative(root, file)} [${routeStatus}]`);
+  if (routeStatus === 404) {
+    await fs.writeFile(path.join(distDir, '404.html'), html);
+  }
 }
 
 if (longTitles.length) {
