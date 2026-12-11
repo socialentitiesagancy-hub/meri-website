@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { get } from '@vercel/blob';
+import { toW3cDate } from '../src/data/w3cDate.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
@@ -69,19 +70,6 @@ function serialize(data) {
 
 // Flat <route>.html so extensionless URLs resolve in both `vite preview` and Vercel cleanUrls.
 const SITE_URL = 'https://socialentities.com';
-
-// Admin-entered dates are "Sep 26, 2026" (blogs) or "September 2026" (case studies); keep only the precision they carry.
-function toW3cDate(value) {
-  if (typeof value !== 'string') return undefined;
-  const text = value.trim();
-  const withDay = /^[A-Za-z]+ \d{1,2}, \d{4}$/.test(text);
-  const monthOnly = /^[A-Za-z]+ \d{4}$/.test(text);
-  if (!withDay && !monthOnly) return undefined;
-  const d = new Date(monthOnly ? text.replace(' ', ' 1, ') : text);
-  if (Number.isNaN(d.getTime())) return undefined;
-  const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-  return withDay ? `${ym}-${String(d.getDate()).padStart(2, '0')}` : ym;
-}
 
 function newest(items) {
   return items.map((i) => toW3cDate(i.publishedDate)).filter(Boolean).sort().at(-1);

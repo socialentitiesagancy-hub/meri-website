@@ -5,8 +5,55 @@ import { CaseStudy } from '../../types/caseStudy';
 import { getCaseStudyBySlug, getStoredCaseStudies } from '../../services/caseStudyStorage';
 import { getInitialData } from '../../services/initialData';
 import { Seo, clipDescription, fitTitle } from '../Seo';
-import { BRAND_WHATSAPP_URL } from '../../data/brand';
+import { BRAND_WHATSAPP_URL, ORG_ID, SITE_URL, toJsonLd } from '../../data/brand';
+import { toW3cDate } from '../../data/w3cDate.mjs';
+import { buildBreadcrumbListJsonLd } from '../JsonLdBreadcrumb';
 import { NotFound } from '../../pages/NotFound';
+
+// Absolute URL for the cover, or undefined if it's empty or an inline data/blob URL that can't be shared.
+function absoluteImageUrl(src: string): string | undefined {
+  const value = src?.trim();
+  if (!value || /^(data|blob):/i.test(value)) return undefined;
+  try {
+    return new URL(value, SITE_URL).href;
+  } catch {
+    return undefined;
+  }
+}
+
+function buildCaseStudyJsonLd(study: CaseStudy) {
+  const path = `/case-studies/${study.slug}`;
+  const url = new URL(path, SITE_URL).href;
+  const image = absoluteImageUrl(study.coverImage);
+  const datePublished = toW3cDate(study.publishedDate);
+  const client = study.client?.trim();
+  const summary = study.summary?.trim();
+
+  const article = {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: study.title,
+    ...(summary && { description: summary }),
+    ...(image && { image }),
+    ...(datePublished && { datePublished }),
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    mainEntityOfPage: url,
+    ...(client && { about: client }),
+  };
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      article,
+      buildBreadcrumbListJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'Case studies', path: '/case-studies' },
+        { name: study.title, path },
+      ]),
+    ],
+  };
+}
 
 export const CaseStudyDetailView: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -48,6 +95,7 @@ export const CaseStudyDetailView: React.FC = () => {
         description={clipDescription(study.summary)}
         canonical={`/case-studies/${study.slug}`}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(buildCaseStudyJsonLd(study)) }} />
 
       <section className="cs-detail-hero">
         <div className="cs-wrap">
