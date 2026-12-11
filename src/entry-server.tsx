@@ -6,9 +6,47 @@ import App from './App';
 import { setServerInitialData, type InitialData } from './services/initialData';
 import { serviceDirectory } from './pages/ServiceDetail';
 import { locationDirectory } from './pages/LocationDetail';
+import {
+  AREAS_SERVED,
+  FOUNDER_ID,
+  OFFICE_ADDRESS_TEXT,
+  BRAND_EMAIL,
+  BRAND_PHONE_DISPLAY,
+  BRAND_PHONE_TEL,
+  BRAND_NAME,
+  SITE_URL,
+} from './data/brand';
 
 export const serviceIds = Object.keys(serviceDirectory);
 export const locationIds = Object.keys(locationDirectory);
+
+export const serviceDirectoryData = serviceIds.map((id) => {
+  const service = serviceDirectory[id];
+  return {
+    id,
+    title: service.seoName ?? service.title,
+    description: service.tagline,
+  };
+});
+
+export const llmsFacts = {
+  brandName: BRAND_NAME,
+  siteUrl: SITE_URL,
+  founderName: 'Makhdoom Ahmad',
+  founderUrl: `${SITE_URL}about`,
+  founderLinkedInUrl: 'https://www.linkedin.com/in/makhdoomahmad',
+  founderId: FOUNDER_ID,
+  officeAddress: OFFICE_ADDRESS_TEXT,
+  phoneDisplay: BRAND_PHONE_DISPLAY,
+  phoneTel: BRAND_PHONE_TEL,
+  email: BRAND_EMAIL,
+  areasServed: AREAS_SERVED,
+  stats: {
+    clients: '270+',
+    years: '7+',
+    projects: '23+',
+  },
+};
 
 export function getRouteStatus(url: string, data: InitialData): number {
   if (url.startsWith('/case-studies/')) {

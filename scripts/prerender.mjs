@@ -125,7 +125,7 @@ function outputFile(route) {
   return route === '/' ? path.join(distDir, 'index.html') : path.join(distDir, `${route.slice(1)}.html`);
 }
 
-const { render, getRouteStatus, serviceIds, locationIds } = await import(pathToFileURL(ssrEntry).href);
+const { render, getRouteStatus, serviceIds, locationIds, serviceDirectoryData, llmsFacts } = await import(pathToFileURL(ssrEntry).href);
 const template = await fs.readFile(path.join(distDir, 'index.html'), 'utf8');
 if (!template.includes('<div id="root"></div>')) {
   throw new Error('[prerender] dist/index.html has no empty <div id="root"></div>; was it already prerendered?');
@@ -198,5 +198,40 @@ const sitemapEntries = routes.filter((r) => r.sitemap !== false);
 await fs.writeFile(path.join(distDir, 'sitemap.xml'), buildSitemap(sitemapEntries));
 await fs.writeFile(path.join(distDir, 'robots.txt'), ROBOTS_TXT);
 console.log(`[prerender] sitemap.xml (${sitemapEntries.length} URLs) and robots.txt written`);
+
+const llmsLines = [
+  `# ${llmsFacts.brandName}`,
+  '',
+  '> Full-service digital marketing agency headquartered in Lahore, Pakistan, offering SEO/AEO/GEO, performance marketing, content, design, influencer marketing, e-commerce and IT solutions.',
+  '',
+  '## Key facts',
+  `- Founder: [${llmsFacts.founderName}](${llmsFacts.siteUrl}about) ([LinkedIn](${llmsFacts.founderLinkedInUrl}))`,
+  `- Office: ${llmsFacts.officeAddress}`,
+  `- Phone: ${llmsFacts.phoneDisplay}`,
+  `- Email: ${llmsFacts.email}`,
+  `- Markets served: ${llmsFacts.areasServed.join(', ')}`,
+  `- About: ${llmsFacts.stats.clients} clients, ${llmsFacts.stats.years} years, ${llmsFacts.stats.projects} mega projects`,
+  '',
+  '## Services',
+  ...serviceDirectoryData.map((service) =>
+    `- [${service.title}](${llmsFacts.siteUrl}services/${service.id}): ${service.description}`
+  ),
+];
+
+if (publishedStudies.length > 0) {
+  llmsLines.push('', '## Proof');
+  llmsLines.push(...publishedStudies.map((study) =>
+    `- [${study.title}](${llmsFacts.siteUrl}case-studies/${study.slug}): ${study.summary}`
+  ));
+}
+
+llmsLines.push(
+  '',
+  '## Company',
+  `- [About](${llmsFacts.siteUrl}about), [Contact](${llmsFacts.siteUrl}contact), [Case studies](${llmsFacts.siteUrl}case-studies), [Blog](${llmsFacts.siteUrl}blog)`
+);
+
+await fs.writeFile(path.join(distDir, 'llms.txt'), `${llmsLines.join('\n')}\n`);
+console.log(`[prerender] llms.txt written (${serviceDirectoryData.length} services, ${publishedStudies.length} published case studies)`);
 
 console.log(`[prerender] ${routes.length} routes (${blogs.length} blogs, ${publishedStudies.length} published case studies)`);
