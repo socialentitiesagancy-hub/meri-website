@@ -19,6 +19,9 @@ import { BlogArticle } from './pages/BlogArticle';
 import { AdminPortal } from './pages/admin/AdminPortal';
 import { NotFound } from './pages/NotFound';
 
+const LOADER_SEEN_KEY = 'se_loader_seen';
+const LOADER_MAX_MS = 600;
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -28,7 +31,8 @@ function ScrollToTop() {
 }
 
 function AppContent() {
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  // Starts false so the loader is never in the server HTML and hydration matches it.
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const location = useLocation();
 
   // Check if current route or query is for Admin
@@ -43,16 +47,20 @@ function AppContent() {
   const isAdminRoute = isAdminPath || isAdminParam;
 
   useEffect(() => {
-    // Only show loader on initial website visit, skip for admin routes
-    if (isAdminRoute) {
-      setIsLoading(false);
-      return;
+    // Browser only: show the loader once per tab session, on the first public page, after the
+    // prerendered content is already painted. Never during SSR, never in the admin.
+    if (isAdminRoute) return;
+    try {
+      if (sessionStorage.getItem(LOADER_SEEN_KEY)) return;
+      sessionStorage.setItem(LOADER_SEEN_KEY, '1');
+    } catch {
+      return; // Storage blocked: skip the loader rather than show it on every page.
     }
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 1200);
-    return () => clearTimeout(timer);
-  }, [isAdminRoute]);
+    setIsLoading(true);
+    const cap = window.setTimeout(() => setIsLoading(false), LOADER_MAX_MS);
+    return () => window.clearTimeout(cap);
+    // Run once on mount: later route changes in the same tab never show it.
+  }, []);
 
   return (
     <div
@@ -65,6 +73,7 @@ function AppContent() {
       {/* Branded Social Entities Initial Loader */}
       {isLoading && !isAdminRoute && (
         <PageLoader
+          duration={LOADER_MAX_MS}
           onComplete={() => setIsLoading(false)}
         />
       )}

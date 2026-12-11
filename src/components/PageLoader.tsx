@@ -3,15 +3,19 @@ import { LogoIcon } from './Logo';
 
 interface PageLoaderProps {
   onComplete?: () => void;
+  /** Total time on screen in ms, fade-out included. */
+  duration?: number;
 }
 
-export const PageLoader: React.FC<PageLoaderProps> = ({ onComplete }) => {
+const FADE_MS = 250;
+
+export const PageLoader: React.FC<PageLoaderProps> = ({ onComplete, duration: total = 600 }) => {
   const [progress, setProgress] = useState(0);
   const [isFadingOut, setIsFadingOut] = useState(false);
 
   useEffect(() => {
     const startTime = Date.now();
-    const duration = 1200; // 1.2s crisp, elegant transition
+    const duration = Math.max(total - FADE_MS, 0); // progress fill, then the fade-out
 
     const timer = setInterval(() => {
       const elapsed = Date.now() - startTime;
@@ -23,7 +27,7 @@ export const PageLoader: React.FC<PageLoaderProps> = ({ onComplete }) => {
         setIsFadingOut(true);
         setTimeout(() => {
           onComplete?.();
-        }, 250); // 250ms smooth fade-out
+        }, FADE_MS); // smooth fade-out
       }
     }, 16); // ~60fps
 
