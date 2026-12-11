@@ -8,6 +8,7 @@ import { getInitialData } from '../services/initialData';
 import { Button, Highlight, PageHero } from '../components/public/DesignSystem';
 
 import { CaseStudiesDirectory } from '../components/caseStudies/CaseStudiesDirectory';
+import { JsonLdBreadcrumb } from '../components/JsonLdBreadcrumb';
 
 export const LegacyCaseStudies: React.FC = () => {
   const [caseStudies, setCaseStudies] = useState<CaseStudy[]>(
@@ -176,6 +177,7 @@ export const LegacyCaseStudies: React.FC = () => {
 
 export const CaseStudies: React.FC = () => (
   <>
+    <JsonLdBreadcrumb items={[{ name: 'Home', path: '/' }, { name: 'Case studies', path: '/case-studies' }]} />
     <Seo
       title="Case Studies & Client Results | Social Entities"
       description="See how Social Entities accelerates revenue, scales media buying and engineers custom software for high-growth brands. Browse our client case studies."

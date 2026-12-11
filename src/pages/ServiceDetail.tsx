@@ -4,7 +4,8 @@ import { Seo, clipDescription } from '../components/Seo';
 import { NotFound } from './NotFound';
 import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown } from 'lucide-react';
 import { BrandJsonLd } from '../components/BrandJsonLd';
-import { BRAND_WHATSAPP_URL } from '../data/brand';
+import { AREAS_SERVED, BRAND_WHATSAPP_URL, ORG_ID, SITE_URL, toJsonLd } from '../data/brand';
+import { buildBreadcrumbListJsonLd } from '../components/JsonLdBreadcrumb';
 
 import consultationImage from '../assets/images/service_01_consultation_1785159208376.jpg';
 import digitalImage from '../assets/images/service_02_digital_mktg_1785159228386.jpg';
@@ -297,8 +298,42 @@ export const ServiceDetail: React.FC = () => {
     serviceKeys[(currentIndex + 2) % serviceKeys.length],
   ];
 
+  const serviceName = service.seoName ?? service.title;
+  const serviceUrl = `${SITE_URL}services/${serviceId}`;
+  const areaServed = AREAS_SERVED.map((name) => name === 'Europe'
+    ? { '@type': 'Place', name }
+    : { '@type': 'Country', name });
+  const serviceJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'FAQPage',
+        mainEntity: service.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: { '@type': 'Answer', text: faq.a },
+        })),
+      },
+      {
+        '@type': 'Service',
+        name: serviceName,
+        description: service.description,
+        serviceType: serviceName,
+        url: serviceUrl,
+        provider: { '@id': ORG_ID },
+        areaServed,
+      },
+      buildBreadcrumbListJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'Services', path: '/services' },
+        { name: serviceName, path: `/services/${serviceId}` },
+      ]),
+    ],
+  };
+
   return (
     <main className="detail-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(serviceJsonLd) }} />
       <Seo
         title={`${service.seoName ?? service.title} Services | Social Entities`}
         description={clipDescription(service.description)}

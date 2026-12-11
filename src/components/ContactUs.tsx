@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Mail, Phone, MapPin, CheckCircle2, Send, Clock3, MessageCircle, ChevronDown, ArrowRight } from 'lucide-react';
 import { Button, Highlight, PageHero } from './public/DesignSystem';
 import { OFFICE_ADDRESS_TEXT, BRAND_EMAIL, BRAND_PHONE_DISPLAY, BRAND_PHONE_TEL, BRAND_WHATSAPP_URL, toJsonLd } from '../data/brand';
+import { JsonLdBreadcrumb } from './JsonLdBreadcrumb';
 
 const LegacyContactUs: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -360,6 +361,7 @@ export const ContactUs: React.FC = () => {
   return (
     <main className="contact-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(faqJsonLd) }} />
+      <JsonLdBreadcrumb items={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]} />
 
       <section className="contact-hero">
         <div className="contact-wrap">

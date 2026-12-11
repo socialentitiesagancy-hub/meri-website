@@ -8,6 +8,7 @@ import worldMapImg from '../assets/images/world_map_clean.jpg';
 import { BRAND_WHATSAPP_URL, FOUNDER_ID, ORG_ID, SITE_URL, toJsonLd } from '../data/brand';
 import { AnimatedCounter } from './AnimatedCounter';
 import { Highlight, PageHero, SectionTitle } from './public/DesignSystem';
+import { JsonLdBreadcrumb } from './JsonLdBreadcrumb';
 
 const founderJsonLd = {
   '@context': 'https://schema.org',
@@ -43,6 +44,7 @@ export const AboutUs: React.FC = () => {
   return (
     <main id="about" className="about-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(founderJsonLd) }} />
+      <JsonLdBreadcrumb items={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]} />
 
       <section className="about-hero-section">
         <div className="about-wrap">
